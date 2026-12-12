@@ -16,6 +16,7 @@
 | [DP-016](prompt-log.md#dp-016) | 2026-12-12 | Ship | GPT-6 family per session description | Unknown | Offline recording, video and archive validation. Tokens and elapsed time unknown. |
 | [DP-017](prompt-log.md#dp-017) | 2026-12-12 | Document, Ship | GPT-6 family per session description | Unknown | Public link checks, fixture tests and release audit. Tokens and duration unknown. |
 | [DP-019](prompt-log.md#dp-019) | 2026-12-12 | Test, Document | GPT-6.3 Astra per participant | Light, High, Ultra | Nine timed trials. No token data. Analysis session effort unknown. |
+| [DP-020](prompt-log.md#dp-020) | 2026-12-12 | Document | GPT-6 family per session description | Not recorded | Recomputed trial medians. Token count unavailable. |
 | [DP-018](prompt-log.md#dp-018) | 2026-12-12 | Test | GPT-6.3 Astra shown in client | Light shown in screenshot | UI observation only. No benchmark results. |
 | [DP-006](prompt-log.md#dp-006) | 2026-12-12 | Test and Automate · E7 E8 | Codex, GPT-6 family per session description | Unknown | Chromium for keyboard and layout, computed colors for contrast and Actions for repeatability. |
 | [DP-005](prompt-log.md#dp-005) | 2026-12-12 | Build and Test · E4 E6 | Codex, GPT-6 family per session description | Unknown | Compare synthetic planner outputs with Node assertions and verify the actual browser rendering with Chromium. |

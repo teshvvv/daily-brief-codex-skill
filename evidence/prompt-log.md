@@ -121,3 +121,9 @@ The [nine-run protocol](astra.md) passed synthetic scoring checks for order, mod
 12 December 2026 · 18:19 UTC checkpoint · b37ec1f · #3 and #14 follow-up. Score nine participant-reported runs against the frozen fictional labels. Preserve actual order and publish counts, times, limitations and recommendations without raw replies. Node for exact matching and Python for descriptive plots. Participant-reported GPT-6.3 Astra settings are separate from the analysis session (GPT-6 family, exact model and effort unknown). Token counts unavailable.
 
 [Results](astra.md). All nine arrays passed, with 45 repeated matches and no misses or extras. Added an explicit replay mode because five positions differed from the plan. Reported order and missing token data limit interpretation.
+
+## DP-020
+
+12 December 2026 · 18:28 UTC checkpoint · 727fcc7 · #3 and #14 follow-up · Document. Paraphrased request to separate historical development, automated checks and participant-reported effort in the summary. Recompute each group from the nine sanitized records. GPT-6 family per session, exact ID, effort and tokens unavailable.
+
+Confirmed three trials per setting, each with five matches and no misses or extras. Median times were 12.84 s for Light, 9.13 s for High and 8.07 s for Ultra.

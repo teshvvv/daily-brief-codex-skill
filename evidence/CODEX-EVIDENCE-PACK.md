@@ -54,13 +54,18 @@ A morning scan across multiple inboxes can turn one invitation into several appa
 
 ## Model and effort record
 
-| Work | Model record | Reasoning effort | Capability choice |
+| Work | Model or tool | Reasoning effort | Purpose or result |
 | --- | --- | --- | --- |
-| Original brief and skill | Codex, exact model unverified | Unknown | Use language understanding and authorized connectors to interpret unstructured requests |
-| Planning, implementation, review and documentation for the demo | Codex based on GPT-6, exact variant unavailable | Unknown | Turn risks into rules, compare the rendered result with expected behavior and investigate failures |
-| Verification and automation | Codex sessions and deterministic CI | Unknown | Delegate repetitive checks to deterministic Node, Chromium and CI tools. The offline demo needs no model calls. |
+| Original brief and skill | Codex, exact model unverified | Not recorded | Interpret requests from authorized mail and calendar sources. |
+| Demo planning, implementation, review and documentation | Codex, GPT-6 family per session description | Not recorded | Translate constraints into planner rules and investigate failures. |
+| Automated checks | Node.js and Chromium in GitHub Actions | Not applicable | Verify planner behavior, browser interactions and release parity. |
+| Benchmark runs 1, 4, 9 | GPT-6.3 Astra | **Light** | 15/15 matches · 12.84 s median |
+| Benchmark runs 2, 5, 8 | GPT-6.3 Astra | **High** | 15/15 matches · 9.13 s median |
+| Benchmark runs 3, 6, 7 | GPT-6.3 Astra | **Ultra** | 15/15 matches · 8.07 s median |
 
-Earlier stages are retrospective. Codex review is documented separately. The participant reported GPT-6.3 Astra with Light, High and Ultra for the [nine-run evaluation](astra.md). Each setting matched 15/15 repeated labels. Run order limits timing conclusions. Backend IDs, prior development effort settings and token counts remain unknown.
+**All three settings matched the same five actions in every trial.** The participant reported the model, effort and elapsed time for each run. The last run was fastest in every round, so the timings alone cannot establish a speed advantage. Token counts and backend model IDs were unavailable.
+
+The benchmark settings apply only to these nine runs. Earlier development sessions did not record effort. See the [run data and timing charts](astra.md), [model usage register](model-usage.md) and [Codex review](skill-run.md#review-and-correction).
 
 ## Reproduction notes
 

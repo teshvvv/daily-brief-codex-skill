@@ -65,6 +65,8 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 57 | Report run 7 | Ultra matched five actions. [Results](astra.md) | Node |
 | 58 | Report run 8 | High matched five actions. [Results](astra.md) | Node |
 | 59 | Report run 9 | Light matched five actions. [Results](astra.md) | Node |
+| 60 | Check missing effort values | Verified historical entries and the separate trial record. | GitHub |
+| 61 | Update the summary | [DP-020](prompt-log.md#dp-020) separated reported trial settings from development and CI. | Python, GitHub |
 
 ## DP-003 · exchange 32
 
