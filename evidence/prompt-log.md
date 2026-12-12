@@ -53,3 +53,9 @@ The [first hosted browser run](https://github.com/teshvvv/daily-brief-codex-skil
 12 December 2026 · 13:48 UTC checkpoint · Review, Fix, Test · Paraphrased request to close legacy PR 15 and trace alert 1 to the migrated project. Compare the reported build line with both main branches, restrict bundling to the three known files and verify each offline release stays byte-identical. GitHub CLI for cross-repository checks and Node for synthetic template tests. GPT-6 family per session, exact model, effort and tokens unknown.
 
 Both builds matched their respective checked-in releases with cmp. Node tests and offline Chromium passed at 1280 and 390 pixels in both repositories, plus 768 and 320 in the active project. GitHub denied direct alert reads, so the alert states remain unknown.
+
+## DP-009
+
+12 December 2026 · 14:53 UTC · Review and Test · Code scanning alert 1. The public-safe request asked to inspect the flagged build-script location and implement or reject the finding. GitHub CodeQL reports a bad HTML filtering regexp, but the checked-out `build.js` contains no HTML-tag regexp. It validates an exact fixed footer and embeds only the fixed repository script list.
+
+The alert commit is not present in the shallow local checkout, and the observed source line differs from the alert location. Node tests and the offline build pass. No source edit is needed because the reported implementation is no longer present; the finding is recorded as stale or false positive rather than suppressed by source changes. Exact model, effort and token counts are unknown.
