@@ -27,3 +27,11 @@ Six new planner cases failed on the starting code. All 18 planner and two eviden
 ## DP-004
 
 12 December 2026 · Ship · [Migration PR](https://github.com/teshvvv/daily-brief-codex-skill/pull/15). The builder enabled Pages and removed the one-approval requirement. Requested a retry. First clock observation 10:08:07 UTC. GitHub reported zero required approvals, returned the DayPilot dashboard and confirmed the [safety merge](https://github.com/teshvvv/daily-brief-codex-skill/pull/1) at 10:08:37 UTC. This supersedes the earlier Pages activation failure. See the PR for final checks. Exact conversation timing and token counts are unknown.
+
+## DP-005
+
+12 December 2026 · Build and Test · [Issue 6](https://github.com/teshvvv/daily-brief-codex-skill/issues/6) · Base 5dd2587. First clock sample 10:11:18 UTC. The builder requested the next activity. Test stale mail, partial providers, untrusted content and time conversion using fictional records. Check whether opening a PR alone triggers Codex. Exact duration, model variant, reasoning effort and input, output, cached, reasoning and total tokens unavailable.
+
+Added 15 planner cases. Eleven failed against the baseline before fixes. The updated suite passed 33 planner and three evidence checks under UTC, America/Los_Angeles and Asia/Kolkata. Offline Chromium passed at 390 and 1280 CSS pixels, including the missing-mail warning and inert markup. The demo now merges a UTC event with its IST copy. These are synthetic checks, excluding live API failures, semantic matching and model-level prompt injection. See [failure rules](../docs/design.md) and the linked issue for CI and review status.
+
+[PR 16](https://github.com/teshvvv/daily-brief-codex-skill/pull/16) triggered CI automatically. No Codex activity was visible before an explicit review request. The [Codex finding](https://github.com/teshvvv/daily-brief-codex-skill/pull/16#discussion_r4898074432) identified recurring meetings accidentally merged after midnight clipping. Two additional regression cases failed for clipping and sub-minute rounding. The fix uses the original millisecond offset for identity and rounded minutes for scheduling. Final local result was 35 planner and three evidence tests.
