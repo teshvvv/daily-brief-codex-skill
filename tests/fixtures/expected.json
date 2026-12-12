@@ -1,0 +1,7 @@
+[
+  {"thread":"art","action":"send the poster","due":"12:00"},
+  {"thread":"hall","action":"confirm the room","due":"11:30"},
+  {"thread":"expo","action":"print the badges","due":"14:00"},
+  {"thread":"expo","action":"check the projector","due":"14:00"},
+  {"thread":"club","action":"send the poster","due":"12:00"}
+]
