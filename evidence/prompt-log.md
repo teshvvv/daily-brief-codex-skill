@@ -1,5 +1,9 @@
 # Prompt and outcome log
 
+## DP-003
+
+Adopt the SHA-1 repository and preserve evidence. See the [exchange register](exchanges.md) and [verified issue crosswalk](migration.md). The initial date comparison caught a one-day shift. Resubmitting each milestone with an evening UTC timestamp restored the original dates. GitHub denied Pages activation. Historical issue and PR links below refer to the original project.
+
 ## DP-001
 
 **12 December 2026 · Plan and Document · [Issue 1](https://github.com/teshvvv/daily-brief-skill/issues/1)**
@@ -19,3 +23,7 @@ Paraphrased request approved by the builder. Review architecture, privacy and un
 Six new planner cases failed on the starting code. All 18 planner and two evidence tests passed after fixes. Offline Chromium passed at 390 and 1280 CSS pixels, including fictional markup and a different conflicting pair. [Ranked findings and limitations](../docs/review-04.md). External review status belongs on the PR.
 
 [PR 15](https://github.com/teshvvv/daily-brief-skill/pull/15) · [CI passed](https://github.com/teshvvv/daily-brief-skill/actions/runs/48951976467) · [Initial Codex review error](https://github.com/teshvvv/daily-brief-skill/pull/15#issuecomment-7648162904). GitHub API and git ls-remote both resolved the same 64-character commit ID that the reviewer could not resolve. Cause unconfirmed. This error does not constitute a review. Check the PR for retry results.
+
+## DP-004
+
+12 December 2026 · Ship · [Migration PR](https://github.com/teshvvv/daily-brief-codex-skill/pull/15). The builder enabled Pages and removed the one-approval requirement. Requested a retry. First clock observation 10:08:07 UTC. GitHub reported zero required approvals, returned the DayPilot dashboard and confirmed the [safety merge](https://github.com/teshvvv/daily-brief-codex-skill/pull/1) at 10:08:37 UTC. This supersedes the earlier Pages activation failure. See the PR for final checks. Exact conversation timing and token counts are unknown.

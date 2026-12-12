@@ -4,6 +4,8 @@
 
 | Run | Date (IST) | Work | Model evidence | Effort | Choice and validation |
 | --- | --- | --- | --- | --- | --- |
+| [DP-004](prompt-log.md#dp-004) | 2026-12-12 | Ship | Codex, GPT-6 family per session description | Unknown | Verify the user configuration via GitHub and check deployed assets against the build. |
+| [DP-003](exchanges.md#dp-003--exchange-32) | 2026-12-12 | Ship and Document · migration | Codex, GPT-6 family per session description | Unknown | Compare both repositories with Git and REST, then verify mappings with Node. Token counts unknown. |
 | [DP-001](prompt-log.md#dp-001) | 2026-12-12 | Plan and Document · C1–C3, C9 | Codex, GPT-6 family per session description. Exact variant unavailable. | Unknown, no visible selector | Used the existing session to organize requirements. Checked coverage with sets and GitHub API reads because counting IDs and verifying links have exact answers. |
 | [DP-002](prompt-log.md#dp-002) | 2026-12-12 | Review · E1 E2 E3 E5 | Codex, GPT-6 family per session description | Unknown | Use synthetic regression cases and offline Chromium to verify planner and rendering behavior. |
 

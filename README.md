@@ -1,12 +1,12 @@
 # DayPilot · Daily Brief
 
-[Launch the interactive demo](https://teshvvv.github.io/daily-brief-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
+[Launch the interactive demo](https://teshvvv.github.io/daily-brief-codex-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
 
 Turn yesterday’s email and calendar activity into a short plan for today. Ask for a full briefing or a quick update before your next meeting. Times use India Standard Time (Asia/Kolkata), even while travelling.
 
 ## Try the offline demo in one minute
 
-Download the source ZIP from the [runnable release](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0). Extract the ZIP and open `release/DayPilot.html` in a desktop browser. The same folder includes a [21-second walkthrough](release/Walkthrough.mp4). No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
+Download the source ZIP from the [runnable release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v1.0.0). Extract the ZIP and open `release/DayPilot.html` in a desktop browser. The same folder includes a [21-second walkthrough](release/Walkthrough.mp4). No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
 
 1. Expand **Why this matters**. Compare the 10 AM meeting with its two sources. Check off the proofs and watch the venue task move to 9 AM.
 2. Select **Overlapping meetings**. Both appointments stay visible and a warning identifies the half hour at risk.
@@ -14,7 +14,7 @@ Download the source ZIP from the [runnable release](https://github.com/teshvvv/d
 
 ![DayPilot with fictional mail and a consolidated timeline](docs/demo-1280.png)
 
-[Phone view](docs/demo-390.png) · [Architecture](docs/design.md) · [Codex evidence pack](evidence/CODEX-EVIDENCE-PACK.md) · [CI runs](https://github.com/teshvvv/daily-brief-skill/actions)
+[Phone view](docs/demo-390.png) · [Architecture](docs/design.md) · [Codex evidence pack](evidence/CODEX-EVIDENCE-PACK.md) · [CI runs](https://github.com/teshvvv/daily-brief-codex-skill/actions)
 
 The demo uses a fictional Monday and pre-classified records. It demonstrates the planning rules locally. The separate skill below performs the live, model-driven briefing through the assistant's connectors.
 

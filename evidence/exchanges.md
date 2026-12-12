@@ -1,0 +1,47 @@
+# Conversation register · 12 December 2026
+
+Retrospective public summaries of the available project exchanges, ordered by request. This is not a raw transcript. Short follow-ups are separate rows. Private inputs, mailbox content, system instructions and intermediate tool payloads are omitted. See [GitHub event times](migration.md) and the [model register](model-usage.md) for corroborating records.
+
+For rows 01–31 exact chat timestamps, duration, model variant, effort and token counters are unknown unless separately recorded. Never use Git commit times as chat times. The capability column distinguishes advice from execution.
+
+| ID | User intent | Assistant response or result | Codex capability |
+| --- | --- | --- | --- |
+| 01 | Consolidate yesterday and plan today | Prototyped the first daily brief | Connector reads |
+| 02 | Choose providers and daily plus on-demand use | Established a scheduled briefing | Automation |
+| 03 | Explain additional mailbox setup | Described available options | Integration guidance |
+| 04 | Verify access | Distinguished permission grants from tested reads | Connector inspection |
+| 05 | Explain linked mailbox behavior | Described aliases and separate inboxes | Analysis |
+| 06 | Check linked delivery | Verified recipient coverage | Mail search |
+| 07 | Report an unsupported account | Discussed alternatives | Provider assessment |
+| 08 | Test the connected sources | Produced a private briefing and merged duplicates | Mail and calendar tools |
+| 09 | Schedule the tested format | Adjusted the existing automation | Scheduled tasks |
+| 10 | Package the briefing for devices | Built a skill and installation guide | Skill authoring |
+| 11 | Publish on GitHub | Prepared the repository and identified an access problem | Git |
+| 12 | Recheck GitHub | Diagnosed restricted repository creation | GitHub CLI |
+| 13 | Confirm repository creation | Checked repository visibility | GitHub API |
+| 14 | Locate the connector | Identified installation scope mismatch | Installation inspection |
+| 15 | Recheck permissions | Verified access and clarified public visibility | GitHub API |
+| 16 | Approve public distribution | Published and verified the initial files | GitHub Contents API |
+| 17 | Audit competition requirements | Compared submission criteria with artifacts | Document analysis |
+| 18 | Supply registration context | Developed a provisional timeline | Planning |
+| 19 | Execute the improvement plan | Built the offline demo, tests, CI and release | Coding, browser testing, Actions |
+| 20 | Diagnose Pages access | Explained manual enablement | Deployment guidance |
+| 21 | Verify deployment | Checked live assets and interactions | Chromium and GitHub |
+| 22 | Assess remaining gaps | Identified evidence and review gaps | Rubric assessment |
+| 23 | Plan improvements and optional provider work | Organized four workstreams | Planning |
+| 24 | Start evidence tracking | Created the register, backlog and integrity checks | GitHub issues and CI |
+| 25 | Begin engineering review | Reproduced six failures and added fixes on a branch | Git, Node, Playwright |
+| 26 | Ask about human review | Supplied a manual checklist | Review guidance |
+| 27 | Investigate review failures | Proposed a hash format hypothesis | Diagnosis |
+| 28 | Check environment requirements | Supplied configuration checks | Troubleshooting |
+| 29 | Test SHA compatibility | Reproduced checkout differences | Controlled Git experiments |
+| 30 | Prepare SHA-1 migration | Verified rewritten snapshots and parent relationships | Git export and import |
+| 31 | Use the designated repository | Published converted history and verified a manual Codex review | GitHub, CI, Codex review |
+| 32 | Adopt the new repository and preserve evidence | Copied issues and milestones, verified dates and recorded the crosswalk | GitHub REST, Git, Node |
+| 33 | Retry deployment and merges after configuration changes | Verified the new Pages endpoint and zero required approvals. Merged the safety PR and updated the demo links. | GitHub API, Git, Node, HTTP |
+
+## DP-003 · exchange 32
+
+First observed UTC clock sample 09:56:34. Progress checkpoint 09:58:53 UTC. These are observations inside the run. Start, finish and total elapsed time are unknown. Model family GPT-6 per session description. Exact model ID, reasoning effort, input tokens, cached tokens, output tokens, reasoning tokens and total tokens unknown. No numerical usage estimate substituted.
+
+For future sessions, follow the [capture template](run-template.md). An assistant can log available activity during repository work. Capturing every client conversation automatically requires separate export or instrumentation. No background chat recorder is installed.
