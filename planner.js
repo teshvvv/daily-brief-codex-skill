@@ -27,7 +27,7 @@ function interval(event, midnight) {
   return {start,end,occurrenceMs:occurrenceMs ?? start*60000}
 }
 
-function plan({events, mail, day, calendarComplete=true, missing=[], now=540, done=[]}) {
+function plan({events, mail, day, calendarComplete=false, missing=[], now=540, done=[]}) {
   if (!Number.isInteger(now) || now < 0 || now >= 1440) throw new RangeError('Invalid local minute')
   const midnight=instant(day+'T00:00+05:30')
   let invalidEvents=Array.isArray(events)?0:1

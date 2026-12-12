@@ -44,6 +44,7 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 36 | Retire legacy issues before resuming | Verified title and milestone matches, linked and closed 12 open copies, then confirmed zero open legacy issues. | GitHub REST |
 | 37 | Close legacy PR and alert | [Closed PR 15](https://github.com/teshvvv/daily-brief-skill/pull/15#issuecomment-7652638816) with the replacement link. Alert access blocked. | GitHub REST |
 | 38 | Compare the supplied alert screenshot | [DP-008](prompt-log.md#dp-008) matched both build files and replaced regex bundling. Alert identity remains unverified. | Screenshot review, Git, Node |
+| 39 | Resume the open backlog | [DP-009](prompt-log.md#dp-009) reviewed privacy boundaries and required explicit calendar coverage for suggestions. | GitHub, Node, Chromium |
 | 39 | Assess CodeQL alert 1 | Verified that the current build script uses exact footer matching instead of HTML-tag regex filtering. The alert is a stale false positive for the checked-out source. | GitHub CodeQL, Git, Node |
 
 ## DP-003 · exchange 32
