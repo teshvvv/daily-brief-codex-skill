@@ -5,6 +5,7 @@
 | Run | Date (IST) | Work | Model evidence | Effort | Choice and validation |
 | --- | --- | --- | --- | --- | --- |
 | [DP-001](prompt-log.md#dp-001) | 2026-12-12 | Plan and Document · C1–C3, C9 | Codex, GPT-6 family per session description. Exact variant unavailable. | Unknown, no visible selector | Used the existing session to organize requirements. Checked coverage with sets and GitHub API reads because counting IDs and verifying links have exact answers. |
+| [DP-002](prompt-log.md#dp-002) | 2026-12-12 | Review · E1 E2 E3 E5 | Codex, GPT-6 family per session description | Unknown | Use synthetic regression cases and offline Chromium to verify planner and rendering behavior. |
 
 Earlier work is summarized in the [original record](CODEX-EVIDENCE-PACK.md#model-and-effort-record). Do not infer historic settings from current defaults, response length or latency.
 

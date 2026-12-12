@@ -1,5 +1,5 @@
 const byId=id=>document.getElementById(id)
-const time=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
+const time=n=>!Number.isInteger(n)?'unknown':[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
 function add(parent,tag,text,style=''){
   const el=document.createElement(tag)
   el.textContent=text
@@ -10,9 +10,19 @@ function add(parent,tag,text,style=''){
 let done=[]
 function render(){
   const data=sample(byId('mode').value)
-  const {tasks,timeline,meetings,merged}=plan({...data,done})
-  const conflict=meetings.some(m=>m.conflict)
-  const warning=data.missing.length?'Google Calendar is unavailable. Suggested times are paused until coverage returns.':conflict?'Design review and Client check-in overlap from 10:30 to 11:00. Ask to move one meeting.':''
+  const {tasks,timeline,meetings,merged,invalidEvents}=plan({...data,done})
+  const warnings=[]
+  if(data.missing.length) warnings.push(data.missing.join(', ')+' unavailable.')
+  if(invalidEvents) warnings.push('Calendar entries with invalid times were omitted.')
+  if(data.missing.length || invalidEvents) warnings.push('Suggested times are paused until coverage returns.')
+  const i=meetings.findIndex(m=>m.conflict)
+  if(i>=0){
+    // Meetings are sorted. The first conflicting pair must be adjacent.
+    const a=meetings[i], b=meetings[i+1]
+    warnings.push(a.title+' and '+b.title+' overlap from '+time(b.start)+' to '+
+      time(Math.min(a.end,b.end))+'. Ask to move one meeting.')
+  }
+  const warning=warnings.join(' ')
   byId('alert').hidden=!warning
   byId('alert').textContent=warning
   byId('headline').textContent=tasks[0]?.title || 'All priorities complete'
