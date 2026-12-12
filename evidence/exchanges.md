@@ -42,6 +42,8 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 34 | Proceed with Issue 6 | Added planner edge cases, safer failure handling and offline browser checks. | GitHub, Node, Chromium |
 | 35 | Proceed with Issue 7 | Improved keyboard focus and accessible labels, checked contrast and added offline Chromium to CI. | Playwright, GitHub Actions |
 | 36 | Retire legacy issues before resuming | Verified title and milestone matches, linked and closed 12 open copies, then confirmed zero open legacy issues. | GitHub REST |
+| 37 | Close legacy PR and alert | [Closed PR 15](https://github.com/teshvvv/daily-brief-skill/pull/15#issuecomment-7652638816) with the replacement link. Alert access blocked. | GitHub REST |
+| 38 | Compare the supplied alert screenshot | [DP-008](prompt-log.md#dp-008) matched both build files and replaced regex bundling. Alert identity remains unverified. | Screenshot review, Git, Node |
 
 ## DP-003 · exchange 32
 
