@@ -1,0 +1,20 @@
+name: Check DayPilot
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test
+      - run: node build.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DayPilot
+          path: dist/DayPilot.html
