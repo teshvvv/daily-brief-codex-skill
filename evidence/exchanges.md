@@ -39,6 +39,7 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 31 | Use the designated repository | Published converted history and verified a manual Codex review | GitHub, CI, Codex review |
 | 32 | Adopt the new repository and preserve evidence | Copied issues and milestones, verified dates and recorded the crosswalk | GitHub REST, Git, Node |
 | 33 | Retry deployment and merges after configuration changes | Verified the new Pages endpoint and zero required approvals. Merged the safety PR and updated the demo links. | GitHub API, Git, Node, HTTP |
+| 34 | Proceed with Issue 6 | Added planner edge cases, safer failure handling and offline browser checks. | GitHub, Node, Chromium |
 
 ## DP-003 · exchange 32
 

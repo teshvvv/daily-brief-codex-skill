@@ -10,11 +10,13 @@ function add(parent,tag,text,style=''){
 let done=[]
 function render(){
   const data=sample(byId('mode').value)
-  const {tasks,timeline,meetings,merged,invalidEvents}=plan({...data,done})
+  const {tasks,timeline,meetings,merged,invalidEvents,invalidMail,calendarIncomplete}=plan({...data,done:done.map(item=>item.thread)})
+  byId('recap').hidden=Boolean(invalidMail)
   const warnings=[]
-  if(data.missing.length) warnings.push(data.missing.join(', ')+' unavailable.')
+  if(Array.isArray(data.missing) && data.missing.length) warnings.push(data.missing.join(', ')+' unavailable.')
   if(invalidEvents) warnings.push('Calendar entries with invalid times were omitted.')
-  if(data.missing.length || invalidEvents) warnings.push('Suggested times are paused until coverage returns.')
+  if(invalidMail) warnings.push('Mail is incomplete. Some tasks may be missing.')
+  if(calendarIncomplete) warnings.push('Suggested times are paused until coverage returns.')
   const i=meetings.findIndex(m=>m.conflict)
   if(i>=0){
     // Meetings are sorted. The first conflicting pair must be adjacent.
@@ -25,9 +27,9 @@ function render(){
   const warning=warnings.join(' ')
   byId('alert').hidden=!warning
   byId('alert').textContent=warning
-  byId('headline').textContent=tasks[0]?.title || 'All priorities complete'
+  byId('headline').textContent=tasks[0]?.title || (invalidMail?'Check mail coverage':'All priorities complete')
   byId('lead').textContent=tasks.length?'First deadline at '+time(tasks[0].due)+'. '+tasks[0].note:'Review your remaining appointments below.'
-  byId('count').textContent=done.length+' of 3 complete'
+  byId('count').textContent=done.length+' of '+(done.length+tasks.length)+' complete'
   byId('tasks').replaceChildren()
   for(const t of tasks){
     const card=add(byId('tasks'),'article','')
@@ -35,7 +37,7 @@ function render(){
     const check=add(label,'input','')
     check.type='checkbox'
     check.onchange=()=>{
-      done.push(t.thread)
+      done.push({thread:t.thread,title:t.title})
       render()
       ;(document.querySelector('article input')||byId('reset')).focus()
     }
@@ -45,7 +47,7 @@ function render(){
     add(detail,'summary','Why this matters · '+t.source)
     add(detail,'p',t.note)
   }
-  if(done.length) add(byId('tasks'),'p','Completed · '+data.mail.filter(m=>done.includes(m.thread)).map(m=>m.title).join(', '))
+  if(done.length) add(byId('tasks'),'p','Completed · '+done.map(item=>item.title).join(', '))
   byId('timeline').replaceChildren()
   for(const t of timeline){
     const row=add(byId('timeline'),'div','','event '+(t.conflict?'warn':t.suggested?'suggested':''))
@@ -53,7 +55,7 @@ function render(){
     const body=add(row,'div',t.title)
     add(body,'small',t.suggested?'Suggested work':(t.conflict?'Conflict':'Scheduled')+' · '+t.sources.join(' + '))
   }
-  byId('coverage').textContent='Gmail and Outlook mail · '+(data.missing.length?'Outlook calendar only':'Outlook and Google calendars')+' · '+merged+(merged===1?' duplicate event merged':' duplicate events merged')
+  byId('coverage').textContent=(invalidMail?'Partial mail':'Gmail and Outlook mail')+' · '+(calendarIncomplete?'Partial calendar coverage':'Outlook and Google calendars')+' · '+merged+(merged===1?' duplicate event merged':' duplicate events merged')
 }
 byId('mode').onchange=()=>{done=[];render()}
 byId('reset').onclick=()=>{byId('mode').value='normal'; done=[]; render()}

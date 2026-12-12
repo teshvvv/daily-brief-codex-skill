@@ -47,6 +47,10 @@ with sync_playwright() as pw:
         page.evaluate("sample().events[0].end=null; render()")
         assert "invalid times" in page.inner_text("#alert")
         assert not page.locator(".suggested").count()
+        page.evaluate("sample().mail=null; render()")
+        assert "Check mail coverage" in page.inner_text("#headline")
+        assert page.locator("#recap").is_hidden()
+        assert "Partial mail" in page.inner_text("#coverage")
         assert not errors, errors
         print(width, "passed")
         page.close()
