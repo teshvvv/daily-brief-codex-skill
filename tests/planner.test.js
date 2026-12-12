@@ -58,3 +58,47 @@ test('every suggestion respects commitments and other proposals',()=>{
     }
   }
 })
+
+test('unidentified meetings at the same time remain distinct',()=>{
+  const d=sample()
+  delete d.events[0].uid
+  delete d.events[1].uid
+  assert.equal(plan(d).meetings.filter(m=>m.conflict).length,2)
+})
+test('malformed calendar interval blocks proposals but retains known meetings',()=>{
+  for (const end of [null,500,600,NaN,1500,'660']) {
+    const d=sample()
+    d.events[0].end=end
+    const p=plan(d)
+    assert.equal(p.meetings.length,3)
+    assert.ok(p.tasks.every(t=>t.slot===null))
+    assert.equal(p.invalidEvents,1)
+  }
+})
+test('source metadata cannot mark a meeting as suggested work',()=>{
+  const d=sample()
+  d.events[0].suggested=true
+  assert.ok(!plan(d).meetings[0].suggested)
+})
+test('invalid work intervals never consume time or corrupt later suggestions',()=>{
+  for (const minutes of [0,-10,NaN,undefined,'30',2.5]) {
+    const d=sample()
+    d.mail[0].minutes=minutes
+    const p=plan(d)
+    assert.equal(p.tasks[0].slot,null)
+    assert.equal(p.tasks[1].slot,540)
+  }
+})
+test('unknown deadline cannot authorize a time slot',()=>{
+  const d=sample()
+  delete d.mail[0].due
+  assert.equal(plan(d).tasks[0].slot,null)
+})
+test('missing message timestamp cannot supersede a real request',()=>{
+  const d=sample()
+  d.mail.unshift({thread:'proof', closed:true})
+  assert.equal(plan(d).tasks[0].thread,'proof')
+})
+test('unknown local time cannot produce a plan',()=>{
+  for (const now of [-1,1440,NaN,null]) assert.throws(()=>plan({...sample(),now}),RangeError)
+})
