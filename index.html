@@ -13,6 +13,11 @@ article label{display:block}
 summary{min-height:24px}
 @media(max-width:900px){.hero:after{display:none}.hero div{width:100%}}
 @media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:14px}.hero div{width:100%}.hero:after{display:none}.hero,section{padding:18px}.event{grid-template-columns:1fr}nav{gap:8px}}
+#ask{margin-top:22px}
+#ask button[aria-pressed="true"]{background:#d6eee4;color:#123f37;border-color:#123f37}
+#ask button:focus-visible{outline-offset:4px}
+#ask .questions{display:flex;flex-wrap:wrap;gap:10px}
+#answer{margin:16px 0 0;padding:12px 16px;background:#f5f8f6;border-left:4px solid #17584c}
 </style>
 <main>
 <header><strong><span aria-hidden="true">◒</span> &nbsp;DayPilot</strong><small>Offline demo · Fictional data</small></header>
@@ -23,6 +28,15 @@ summary{min-height:24px}
 <section aria-labelledby="priorities"><div class="row"><h2 id="priorities">Top priorities</h2><small id="count" role="status" aria-atomic="true"></small></div><div id="tasks"></div></section>
 <section aria-labelledby="schedule"><div class="row"><h2 id="schedule">Today’s plan</h2><small>India time</small></div><div id="timeline"></div></section>
 </div>
+<section id="ask" aria-labelledby="ask-title">
+<div class="row"><h2 id="ask-title">Ask about this day</h2><small>Rule-based simulation · Fictional sources · IST</small></div>
+<div class="questions">
+<button data-question="first">What should I do first?</button>
+<button data-question="meeting">What’s my next meeting?</button>
+<button data-question="fit">When can I fit the top task?</button>
+</div>
+<p id="answer" aria-live="polite"></p>
+</section>
 <footer><span id="recap"><b>Since yesterday</b> · Two requests carried over. The travel thread closed at 08:20. One promotion filtered.</span><p id="coverage"></p><small>Check off a task to replan locally. No messages or calendar entries change. Refreshing clears progress.</small></footer>
 </main>
 <script src="planner.js"></script>

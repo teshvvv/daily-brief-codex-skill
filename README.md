@@ -13,6 +13,7 @@ Download the source ZIP from the [runnable release](https://github.com/teshvvv/d
 3. Select **Google Calendar offline**. The planner keeps known meetings and withdraws all proposed times. Reset to replay.
 
 4. In the live demo or the current checkout, select **Morning updates**. A payment confirmation and a sent reply clear two tasks. The review moves to 09:15, leaving too little time for the proofs. Expand **Why this matters** to see the source and ranking rule. The demo uses fictional snapshots with explicit completion flags.
+5. Reset and scroll to **Ask about this day**. Choose one of three questions, then change the scenario to see the answer update. Compare the [rule-based results and Codex examples](evidence/questions.md).
 
 ![DayPilot with fictional mail and a consolidated timeline](docs/demo-1280.png)
 
