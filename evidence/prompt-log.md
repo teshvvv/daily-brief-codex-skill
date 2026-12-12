@@ -35,3 +35,15 @@ Six new planner cases failed on the starting code. All 18 planner and two eviden
 Added 15 planner cases. Eleven failed against the baseline before fixes. The updated suite passed 33 planner and three evidence checks under UTC, America/Los_Angeles and Asia/Kolkata. Offline Chromium passed at 390 and 1280 CSS pixels, including the missing-mail warning and inert markup. The demo now merges a UTC event with its IST copy. These are synthetic checks, excluding live API failures, semantic matching and model-level prompt injection. See [failure rules](../docs/design.md) and the linked issue for CI and review status.
 
 [PR 16](https://github.com/teshvvv/daily-brief-codex-skill/pull/16) triggered CI automatically. No Codex activity was visible before an explicit review request. The [Codex finding](https://github.com/teshvvv/daily-brief-codex-skill/pull/16#discussion_r4898074432) identified recurring meetings accidentally merged after midnight clipping. Two additional regression cases failed for clipping and sub-minute rounding. The fix uses the original millisecond offset for identity and rounded minutes for scheduling. Final local result was 35 planner and three evidence tests.
+
+## DP-006
+
+12 December 2026 · Test and Automate · [Issue 7](https://github.com/teshvvv/daily-brief-codex-skill/issues/7) · Base 0b5159c · First UTC observation 10:20:43. The builder asked to continue. Exercise keyboard focus, semantic cues, contrast and responsive layouts, then run browser checks in CI. Exact start, end, duration, model variant, effort and token breakdown are unavailable.
+
+Baseline observations included duplicate explanation labels, focus jumping from the middle task to the first, and 19 pixels of potential overlap between the text area and the sun at 768 pixels. Updated focus handling, region names, timing descriptions, progress status, control borders and tablet styling. Chromium checks passed locally at 320, 390, 768 and 1280 CSS pixels with a minimum sampled text ratio of 5.36 to 1. The checks exercise semantic exposure and keyboard behavior, not speech output or physical devices. See the linked issue for CI evidence.
+
+The [first hosted browser run](https://github.com/teshvvv/daily-brief-codex-skill/actions/runs/48962847227) stopped before the tests. Playwright 1.56 did not support the Ubuntu 26.04 runner. Pinning the runner to Ubuntu 24.04 preserves the browser checks.
+
+## DP-007
+
+12 December 2026 · Document · Pause engineering work, match and close old tracking copies, then resume. GitHub REST reads verified the title, milestone and destination state before each closure, and the comments and final count afterwards. See the [crosswalk](migration.md). Exact timing, token counts and effort unknown.

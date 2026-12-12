@@ -31,7 +31,7 @@ function render(){
   byId('lead').textContent=tasks.length?'First deadline at '+time(tasks[0].due)+'. '+tasks[0].note:'Review your remaining appointments below.'
   byId('count').textContent=done.length+' of '+(done.length+tasks.length)+' complete'
   byId('tasks').replaceChildren()
-  for(const t of tasks){
+  for(const [index,t] of tasks.entries()){
     const card=add(byId('tasks'),'article','')
     const label=add(card,'label','')
     const check=add(label,'input','')
@@ -39,12 +39,17 @@ function render(){
     check.onchange=()=>{
       done.push({thread:t.thread,title:t.title})
       render()
-      ;(document.querySelector('article input')||byId('reset')).focus()
+      const remaining=byId('tasks').querySelectorAll('input')
+      const next=remaining[index] || remaining[remaining.length-1] || byId('reset')
+      next.focus()
     }
     add(label,'b',t.title)
-    add(card,'small','Due '+time(t.due)+' · '+t.minutes+' min · '+(t.slot===null?t.reason:'Suggested '+time(t.slot)))
+    const timing=add(card,'small','Due '+time(t.due)+' · '+t.minutes+' min · '+(t.slot===null?t.reason:'Suggested '+time(t.slot)))
+    timing.id='timing-'+index
+    check.setAttribute('aria-describedby',timing.id)
     const detail=add(card,'details','')
-    add(detail,'summary','Why this matters · '+t.source)
+    const summary=add(detail,'summary','Why this matters · '+t.source)
+    summary.setAttribute('aria-label',summary.textContent+' · '+t.title)
     add(detail,'p',t.note)
   }
   if(done.length) add(byId('tasks'),'p','Completed · '+done.map(item=>item.title).join(', '))

@@ -1,20 +1,23 @@
-"""Optional smoke test. Run from the repository root after node build.js."""
+"""Offline browser test. Run from the repository root after node build.js."""
 from pathlib import Path
-from shutil import which
+from os import environ
+from accessibility import keyboard, layout, contrast
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=which("chromium"))
-    for width in (1280, 390):
+    browser = pw.chromium.launch(executable_path=environ.get("CHROMIUM_PATH"))
+    for width in (1280, 768, 390, 320):
         page = browser.new_page(viewport={"width": width, "height": 960}, offline=True)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.set_content(Path("dist/DayPilot.html").read_text(encoding="utf-8"))
         assert page.locator("article").count() == 3, errors
         assert page.locator(".event").count() == 6
-        page.screenshot(path=f"docs/demo-{width}.png", full_page=True)
-        page.keyboard.press("Tab")
-        assert page.locator("#mode").evaluate("e=>e===document.activeElement")
+        if width in (1280, 390):
+            page.screenshot(path=f"docs/demo-{width}.png", full_page=True)
+        layout(page)
+        ratios = [contrast(page)]
+        keyboard(page)
         page.locator("summary").first.click()
         assert page.locator("details p").first.is_visible()
         page.locator("input").first.click()
@@ -23,7 +26,8 @@ with sync_playwright() as pw:
         for mode in ("collision", "offline"):
             page.select_option("#mode", mode)
             assert page.locator("#alert").is_visible()
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            layout(page)
+            ratios.append(contrast(page))
             if width == 1280:
                 page.screenshot(path=f"dist/{mode}.png",full_page=True)
             if mode == "collision":
@@ -52,6 +56,6 @@ with sync_playwright() as pw:
         assert page.locator("#recap").is_hidden()
         assert "Partial mail" in page.inner_text("#coverage")
         assert not errors, errors
-        print(width, "passed")
+        print(width, "passed, lowest sampled text contrast", round(min(ratios), 2))
         page.close()
     browser.close()
