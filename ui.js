@@ -43,7 +43,7 @@ function render(){
     const body=add(row,'div',t.title)
     add(body,'small',t.suggested?'Suggested work':(t.conflict?'Conflict':'Scheduled')+' · '+t.sources.join(' + '))
   }
-  byId('coverage').textContent='Gmail and Outlook mail · '+(data.missing.length?'Outlook calendar only':'Outlook and Google calendars')+' · '+merged+' duplicate events merged'
+  byId('coverage').textContent='Gmail and Outlook mail · '+(data.missing.length?'Outlook calendar only':'Outlook and Google calendars')+' · '+merged+(merged===1?' duplicate event merged':' duplicate events merged')
 }
 byId('mode').onchange=()=>{done=[];render()}
 byId('reset').onclick=()=>{byId('mode').value='normal'; done=[]; render()}
