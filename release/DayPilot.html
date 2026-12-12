@@ -16,7 +16,7 @@ summary{min-height:24px}
 </style>
 <main>
 <header><strong><span aria-hidden="true">◒</span> &nbsp;DayPilot</strong><small>Offline demo · Fictional data</small></header>
-<nav aria-label="Demo controls"><label>Scenario &nbsp;<select id="mode"><option value="normal">Regular day</option><option value="collision">Overlapping meetings</option><option value="offline">Google Calendar offline</option></select></label><button id="reset">Reset demo</button></nav>
+<nav aria-label="Demo controls"><label>Scenario &nbsp;<select id="mode"><option value="normal">Regular day</option><option value="collision">Overlapping meetings</option><option value="offline">Google Calendar offline</option><option value="updates">Morning updates</option></select></label><button id="reset">Reset demo</button></nav>
 <div class="hero"><div><b>Monday · 14 Dec 2026 · 09:00 IST</b><h1 id="headline"></h1><p id="lead"></p></div></div>
 <div aria-live="polite" aria-atomic="true"><aside class="warn" id="alert" hidden></aside></div>
 <div class="grid">
@@ -97,7 +97,11 @@ function plan({events, mail, day, calendarComplete=false, missing=[], now=540, d
   // Copy only display fields. Never pass raw messages or calendar metadata to the UI.
   const tasks=[...latest.values()].filter(m=>!m.closed && !done.includes(m.thread))
     .sort((a,b)=>a.priority-b.priority || a.due-b.due).slice(0,3)
-    .map(({thread,title,source,note,minutes,due})=>({thread,title,source,note,minutes,due}))
+    .map(({thread,title,source,note,minutes,due,priority})=>({
+      thread,title,source,note,minutes,due,
+      rationale:priority===1 ? 'Urgent work comes first. Earlier deadlines break ties.'
+        : 'Standard priority. Earlier deadlines come first within this group.'
+    }))
   const timeline = [...meetings]
   for (const t of tasks) {
     if (calendarIncomplete) { tSlot(null,'Calendar incomplete'); continue }
@@ -128,6 +132,21 @@ if (typeof module !== 'undefined') module.exports = plan
 <script>
 function sample(mode) {
   const outlook='Outlook', google='Google Calendar'
+  if(mode==='updates'){
+    // Both providers have refreshed the same occurrence in this snapshot.
+    const data=sample('normal')
+    for(const event of data.events){
+      if(event.uid==='review') Object.assign(event,{start:555,end:615})
+    }
+    data.mail.push(
+      {thread:'invoice',source:'Gmail',at:515,closed:true,status:'settled'},
+      {thread:'venue',source:'Outlook',at:520,closed:true,status:'replied'},
+      {...data.mail.find(m=>m.thread==='proof'),at:525,due:555,
+        note:'The review moved from 10:00 to 09:15. Only 15 minutes remain for 30 minutes of work. Ask Mira to agree on a later delivery.'}
+    )
+    data.recap='Printer payment confirmed at 08:35. Venue reply sent at 08:40. Design review moved to 09:15.'
+    return data
+  }
   const review={uid:'review',title:'Design review',start:600,end:660}
   const events=[
     {...review,source:outlook},{...review,start:'2026-12-14T04:30Z',end:'2026-12-14T05:30Z',source:google},
@@ -138,7 +157,7 @@ function sample(mode) {
   return {calendarComplete:mode!=='offline',day:'2026-12-14',events,missing:mode==='offline'?[google]:[],mail:[
     {thread:'proof',source:'Gmail',at:-420,title:'Send the revised proofs',priority:1,due:600,minutes:30,note:'Mira requested the final proofs yesterday at 17:00. The team needs them for the design review.'},
     {thread:'venue',source:'Outlook',at:490,title:'Confirm the workshop venue',priority:2,due:750,minutes:45,note:'The venue is holding the room until 12:30. Confirm capacity and reply to the coordinator.'},
-    {thread:'invoice',source:'Gmail',at:-510,title:'Check the printer invoice',priority:2,due:1020,minutes:20,note:'The invoice arrived yesterday. Compare the print quantity with the approved quote before close of business.'},
+    {thread:'invoice',source:'Gmail',at:-510,title:'Check the printer invoice',priority:2,due:1020,minutes:20,note:'The invoice is unpaid. Compare the print quantity with the approved quote before close of business.'},
     {thread:'travel',source:'Outlook',at:-540,title:'Book train tickets',priority:1,due:570,minutes:20},
     {thread:'travel',source:'Outlook',at:500,closed:true},
     {thread:'sale',promo:true,at:510,title:'Sale ends soon'}
@@ -157,10 +176,13 @@ function add(parent,tag,text,style=''){
   parent.append(el)
   return el
 }
+const normalRecap=byId('recap').cloneNode(true)
 let done=[]
 function render(){
   const data=sample(byId('mode').value)
   const {tasks,timeline,meetings,merged,invalidEvents,invalidMail,calendarIncomplete}=plan({...data,done:done.map(item=>item.thread)})
+  if(data.recap) byId('recap').textContent=data.recap
+  else byId('recap').replaceWith(normalRecap.cloneNode(true))
   byId('recap').hidden=Boolean(invalidMail)
   const warnings=[]
   if(Array.isArray(data.missing) && data.missing.length) warnings.push(data.missing.join(', ')+' unavailable.')
@@ -178,7 +200,7 @@ function render(){
   byId('alert').hidden=!warning
   byId('alert').textContent=warning
   byId('headline').textContent=tasks[0]?.title || (invalidMail?'Check mail coverage':'All priorities complete')
-  byId('lead').textContent=tasks.length?'First deadline at '+time(tasks[0].due)+'. '+tasks[0].note:'Review your remaining appointments below.'
+  byId('lead').textContent=tasks.length?'Top priority due at '+time(tasks[0].due)+'. '+tasks[0].note:'Review your remaining appointments below.'
   byId('count').textContent=done.length+' of '+(done.length+tasks.length)+' complete'
   byId('tasks').replaceChildren()
   for(const [index,t] of tasks.entries()){
@@ -201,6 +223,7 @@ function render(){
     const summary=add(detail,'summary','Why this matters · '+t.source)
     summary.setAttribute('aria-label',summary.textContent+' · '+t.title)
     add(detail,'p',t.note)
+    add(detail,'small',t.rationale)
   }
   if(done.length) add(byId('tasks'),'p','Completed · '+done.map(item=>item.title).join(', '))
   byId('timeline').replaceChildren()

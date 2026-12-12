@@ -7,10 +7,13 @@ function add(parent,tag,text,style=''){
   parent.append(el)
   return el
 }
+const normalRecap=byId('recap').cloneNode(true)
 let done=[]
 function render(){
   const data=sample(byId('mode').value)
   const {tasks,timeline,meetings,merged,invalidEvents,invalidMail,calendarIncomplete}=plan({...data,done:done.map(item=>item.thread)})
+  if(data.recap) byId('recap').textContent=data.recap
+  else byId('recap').replaceWith(normalRecap.cloneNode(true))
   byId('recap').hidden=Boolean(invalidMail)
   const warnings=[]
   if(Array.isArray(data.missing) && data.missing.length) warnings.push(data.missing.join(', ')+' unavailable.')
@@ -28,7 +31,7 @@ function render(){
   byId('alert').hidden=!warning
   byId('alert').textContent=warning
   byId('headline').textContent=tasks[0]?.title || (invalidMail?'Check mail coverage':'All priorities complete')
-  byId('lead').textContent=tasks.length?'First deadline at '+time(tasks[0].due)+'. '+tasks[0].note:'Review your remaining appointments below.'
+  byId('lead').textContent=tasks.length?'Top priority due at '+time(tasks[0].due)+'. '+tasks[0].note:'Review your remaining appointments below.'
   byId('count').textContent=done.length+' of '+(done.length+tasks.length)+' complete'
   byId('tasks').replaceChildren()
   for(const [index,t] of tasks.entries()){
@@ -51,6 +54,7 @@ function render(){
     const summary=add(detail,'summary','Why this matters · '+t.source)
     summary.setAttribute('aria-label',summary.textContent+' · '+t.title)
     add(detail,'p',t.note)
+    add(detail,'small',t.rationale)
   }
   if(done.length) add(byId('tasks'),'p','Completed · '+done.map(item=>item.title).join(', '))
   byId('timeline').replaceChildren()

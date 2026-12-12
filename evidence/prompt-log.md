@@ -71,3 +71,11 @@ The missing-coverage test failed before the change. All 36 planner cases then pa
 12 December 2026 · 15:04 UTC checkpoint · Build and Test · #8 and #3. Continue the backlog with a deterministic extraction baseline on frozen fixture 2abb32f. Count missed and extra actions with one-to-one matching. Node allows repeatable scoring without provider access. GPT-6 family per session, exact model, reasoning effort, token counts and elapsed time unknown.
 
 Frozen fixture 2abb32f yielded five exact matches with zero missed or extra predictions in both input orders. [Limitations and protocol](commitments.md). No model trials.
+
+## DP-012
+
+12 December 2026 · 15:12 UTC checkpoint · e8db236 · #9 A3 A4 A6 A7 · Build and Test. Paraphrased request to proceed with priority explanations and constraints. Use synthetic before and after records to verify settlement, replies and a moved meeting. Check timing and source details in Node and offline Chromium. GPT-6 family per session, exact model, effort, token counts and elapsed time unknown.
+
+On the regular day, open each priority to compare its source, reason and deadline. Switch to Morning updates. Two explicit closures remove the invoice and venue tasks. Both calendar copies now show 09:15. The 30-minute proof task cannot fit in 15 minutes. These are curated snapshots, with no live messages, payment verification or calendar writes. The planner consumes priority and closure flags supplied by the fixture. The reschedule assumes both calendars have refreshed.
+
+All 38 planner cases passed. Offline Chromium verified the ranking details, updated scenario, overlap warning, missing coverage and reset at 320, 390, 768 and 1280 pixels. Lowest sampled contrast ratio 5.36.
