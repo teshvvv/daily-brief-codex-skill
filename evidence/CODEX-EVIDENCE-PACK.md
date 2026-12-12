@@ -12,6 +12,8 @@ Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/dail
 
 Use this repository for current work. The live demo runs from this repository. Historical CI records retain their original URLs. The downloadable release and active backlog are here.
 
+[Nine-run effort comparison and timing charts](astra.md) · [DP-019](prompt-log.md#dp-019) · Post-release evidence on main
+
 ## Development records
 [2.0 changelog](../CHANGELOG.md) · [Walkthrough transcript](../docs/walkthrough.md) · [DP-016](prompt-log.md#dp-016)
 
@@ -58,7 +60,7 @@ A morning scan across multiple inboxes can turn one invitation into several appa
 | Planning, implementation, review and documentation for the demo | Codex based on GPT-6, exact variant unavailable | Unknown | Turn risks into rules, compare the rendered result with expected behavior and investigate failures |
 | Verification and automation | Codex sessions and deterministic CI | Unknown | Delegate repetitive checks to deterministic Node, Chromium and CI tools. The offline demo needs no model calls. |
 
-Earlier stages are retrospective. Codex review is documented separately. Exact model variants, reasoning settings and token counts are unknown. The [effort protocol](model-usage.md) has zero completed model trials.
+Earlier stages are retrospective. Codex review is documented separately. The participant reported GPT-6.3 Astra with Light, High and Ultra for the [nine-run evaluation](astra.md). Each setting matched 15/15 repeated labels. Run order limits timing conclusions. Backend IDs, prior development effort settings and token counts remain unknown.
 
 ## Reproduction notes
 

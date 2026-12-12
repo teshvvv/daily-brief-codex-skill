@@ -1,0 +1,11 @@
+[
+  {"trial":1,"effort":"Light","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":12840},
+  {"trial":2,"effort":"High","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":10130},
+  {"trial":3,"effort":"Ultra","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":6850},
+  {"trial":4,"effort":"Light","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":13410},
+  {"trial":5,"effort":"High","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":9130},
+  {"trial":6,"effort":"Ultra","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":8070},
+  {"trial":7,"effort":"Ultra","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":12600},
+  {"trial":8,"effort":"High","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":9080},
+  {"trial":9,"effort":"Light","valid":true,"hits":5,"extra":0,"missed":0,"precision":1,"recall":1,"ms":6550}
+]

@@ -2,7 +2,7 @@
 
 12 December 2026 · [Challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) · [Issue 14](https://github.com/teshvvv/daily-brief-codex-skill/issues/14)
 
-**Public materials ready for human review.** The three required project links are accessible. The most significant evidence gap is the absence of controlled model-effort trials. The weights below come from the organizer. No judging score is predicted.
+**Public materials ready for human review.** The three required project links are accessible. The [nine-run comparison](astra.md) is complete. Its timing results are sensitive to execution order. The weights below come from the organizer. No judging score is predicted.
 
 ## Form checklist
 
@@ -24,7 +24,7 @@ Before submitting, confirm individual authorship, that this was a new project st
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 30 | The [eight-stage record](CODEX-EVIDENCE-PACK.md#eight-stages) connects the initial risk to acceptance tests, a review correction, release and unattended CI. Early decisions are retrospective. |
 | Codex capability use and fit | 25 | [Skill output and review](skill-run.md) show Codex interpreting a fictional thread and identifying a duplicate evidence ID. Node handles repeatable scoring. The browser demo uses three fixed questions. Live mailbox access and personal delivery were outside this audit. |
-| Model and reasoning-effort discipline | 20 | [Usage register](model-usage.md) separates session-reported family from unknown settings. [Frozen inputs](commitments.md) and a [scorer](../tests/compare-effort.js) support future trials. The original six runs were blocked. The [nine-run client protocol](astra.md) awaits measurements. No measured quality or cost difference can be claimed. |
+| Model and reasoning-effort discipline | 20 | [Nine reported trials](astra.md) matched 45/45 repeated labels. The [usage register](model-usage.md) distinguishes participant settings from unknown backend details. Order varied from the plan. No speed or cost advantage is established. |
 | Working result and engineering craft | 15 | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0) passed clean extraction, checksums, 50 tests and four Chromium widths. [Setup](../README.md) covers local serving. Physical device coverage remains unknown. |
 | Problem worth solving and originality | 10 | [Design](../docs/design.md) addresses duplicate meetings and misleading free time. Switch from Regular day to Google Calendar offline to see known meetings preserved and suggested slots withdrawn. Time savings and market uniqueness have not been measured. |
 

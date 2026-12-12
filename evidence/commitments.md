@@ -8,4 +8,4 @@ Ten fictional messages yielded five matches, zero misses and zero extra predicti
 
 ## Reasoning comparison · issue 3
 
-The current session exposes no selectable effort control or per-run usage. No model trials were run. Model errors, timing and token comparisons are unavailable. Keep the comparison open. For a future controlled trial, give each fresh session only the frozen prompt and inbox, without repository access or labels. Hold the exact model and output schema constant, follow the alternating order in [the protocol](model-usage.md) and score JSON responses with the same one-to-one matcher. Retain malformed responses as failures.
+The original deterministic baseline had no model trials. See the subsequent [nine-run participant evaluation](astra.md) for reported effort settings, timings and limitations.
