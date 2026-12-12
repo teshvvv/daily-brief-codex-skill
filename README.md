@@ -4,9 +4,11 @@
 
 Turn yesterday’s email and calendar activity into a short plan for today. Ask for a full briefing or a quick update before your next meeting. Times use India Standard Time (Asia/Kolkata), even while travelling.
 
+[What changed in 2.0](CHANGELOG.md) · [Walkthrough transcript](docs/walkthrough.md) · [Codex evidence](evidence/CODEX-EVIDENCE-PACK.md)
+
 ## Try the offline demo in one minute
 
-Download the source ZIP from the [runnable release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v1.0.0). Extract the ZIP and open `release/DayPilot.html` in a desktop browser. The same folder includes a [21-second walkthrough](release/Walkthrough.mp4). No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
+Download DayPilot-v2.0.0.zip from the [runnable release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0). Extract the ZIP and open `release/DayPilot.html` in a desktop browser. The same folder includes a [two-minute narrated walkthrough](release/Walkthrough.mp4). No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
 
 1. Expand **Why this matters**. Compare the 10 AM meeting with its two sources. Check off the proofs and watch the venue task move to 9 AM.
 2. Select **Overlapping meetings**. Both appointments stay visible and a warning identifies the half hour at risk.

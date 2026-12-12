@@ -2,7 +2,7 @@
 
 [Launch the interactive demo](https://teshvvv.github.io/daily-brief-codex-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
 
-Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v1.0.0)
+Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0)
 
 ## Competition repository
 
@@ -11,6 +11,8 @@ Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/dail
 Use this repository for current work. The live demo runs from this repository. Historical CI records retain their original URLs. The downloadable release and active backlog are here.
 
 ## Development records
+[2.0 changelog](../CHANGELOG.md) · [Walkthrough transcript](../docs/walkthrough.md) · [DP-016](prompt-log.md#dp-016)
+
 [Codex review, fictional skill run and verified CI status](skill-run.md) · [DP-014](prompt-log.md#dp-014)
 
 [Three questions, model examples and reproducible benchmark](questions.md) · [DP-013](prompt-log.md#dp-013)

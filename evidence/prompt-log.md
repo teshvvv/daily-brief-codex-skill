@@ -97,3 +97,9 @@ All 38 planner cases passed. Offline Chromium verified the ranking details, upda
 12 December 2026 · 16:59 UTC checkpoint · 4318242 · #3 C4 · Test. Paraphrased request to address reasoning effort evidence before packaging. Check the frozen inputs and available controls, then test one-to-one scoring with synthetic outputs. GPT-6 family per session, exact ID, effort, tokens and elapsed time unknown.
 
 No selectable effort trials were run. The [audit](model-usage.md#c4-availability-audit--12-december-2026) records limitations. Synthetic scorer checks include malformed output, a duplicate, mixed model IDs and missing metrics.
+
+## DP-016
+
+12 December 2026 · 17:02 UTC checkpoint · ae59be1 · #13 E9 E10 A10 · Ship. Paraphrased request to package the release after #3. Target v2.0.0 with a narrated fictional demo, clean archive, checksum, offline browser checks and live URL verification. Use Chromium, Piper, FFmpeg and GitHub releases. GPT-6 family per session, exact model, effort, token counts and duration unknown.
+
+A clean candidate archive passed 50 Node tests, byte comparison, offline Chromium at four widths and a loopback server check. Browser policy blocked file navigation. Offline checks loaded the standalone HTML content directly. The recording used twelve browser views and local synthetic narration. FFmpeg decoded the final 119.8-second H.264/AAC file. See [transcript](../docs/walkthrough.md) and [release issue](https://github.com/teshvvv/daily-brief-codex-skill/issues/13) for publication checks.
