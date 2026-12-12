@@ -41,6 +41,7 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 33 | Retry deployment and merges after configuration changes | Verified the new Pages endpoint and zero required approvals. Merged the safety PR and updated the demo links. | GitHub API, Git, Node, HTTP |
 | 34 | Proceed with Issue 6 | Added planner edge cases, safer failure handling and offline browser checks. | GitHub, Node, Chromium |
 | 35 | Proceed with Issue 7 | Improved keyboard focus and accessible labels, checked contrast and added offline Chromium to CI. | Playwright, GitHub Actions |
+| 36 | Retire legacy issues before resuming | Verified title and milestone matches, linked and closed 12 open copies, then confirmed zero open legacy issues. | GitHub REST |
 
 ## DP-003 · exchange 32
 

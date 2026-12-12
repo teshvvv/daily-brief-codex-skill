@@ -42,3 +42,7 @@ The original issues had no comments, labels or assignees. Titles, bodies, status
 | [#11](https://github.com/teshvvv/daily-brief-skill/issues/11) | [#12](https://github.com/teshvvv/daily-brief-codex-skill/issues/12) | [Y4 Y5 Y6 Y7] Validate Yahoo integration only if feasible (open) |
 | [#12](https://github.com/teshvvv/daily-brief-skill/issues/12) | [#13](https://github.com/teshvvv/daily-brief-codex-skill/issues/13) | [E9 E10 A10] Package and demonstrate the next release (open) |
 | [#13](https://github.com/teshvvv/daily-brief-skill/issues/13) | [#14](https://github.com/teshvvv/daily-brief-codex-skill/issues/14) | [C10] Audit the evidence pack against the rubric (open) |
+
+## Legacy issue closure
+
+On 12 December 2026, the 12 remaining open items in the original issue tracker received individual closure comments linking to their successors above. The old tracker now has 13 closed issues. Only the already completed successor for [old issue 5](https://github.com/teshvvv/daily-brief-skill/issues/5#issuecomment-7652562201) was marked completed during this cleanup. The other 11 were retired in the old repository with work continuing in the new one. Original PR discussions remain separate. The table records status at migration.

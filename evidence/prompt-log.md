@@ -41,3 +41,9 @@ Added 15 planner cases. Eleven failed against the baseline before fixes. The upd
 12 December 2026 · Test and Automate · [Issue 7](https://github.com/teshvvv/daily-brief-codex-skill/issues/7) · Base 0b5159c · First UTC observation 10:20:43. The builder asked to continue. Exercise keyboard focus, semantic cues, contrast and responsive layouts, then run browser checks in CI. Exact start, end, duration, model variant, effort and token breakdown are unavailable.
 
 Baseline observations included duplicate explanation labels, focus jumping from the middle task to the first, and 19 pixels of potential overlap between the text area and the sun at 768 pixels. Updated focus handling, region names, timing descriptions, progress status, control borders and tablet styling. Chromium checks passed locally at 320, 390, 768 and 1280 CSS pixels with a minimum sampled text ratio of 5.36 to 1. The checks exercise semantic exposure and keyboard behavior, not speech output or physical devices. See the linked issue for CI evidence.
+
+The [first hosted browser run](https://github.com/teshvvv/daily-brief-codex-skill/actions/runs/48962847227) stopped before the tests. Playwright 1.56 did not support the Ubuntu 26.04 runner. Pinning the runner to Ubuntu 24.04 preserves the browser checks.
+
+## DP-007
+
+12 December 2026 · Document · Pause engineering work, match and close old tracking copies, then resume. GitHub REST reads verified the title, milestone and destination state before each closure, and the comments and final count afterwards. See the [crosswalk](migration.md). Exact timing, token counts and effort unknown.
