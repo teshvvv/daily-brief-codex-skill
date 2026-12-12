@@ -59,3 +59,9 @@ Both builds matched their respective checked-in releases with cmp. Node tests an
 12 December 2026 · 14:53 UTC · Review and Test · Code scanning alert 1. The public-safe request asked to inspect the flagged build-script location and implement or reject the finding. GitHub CodeQL reports a bad HTML filtering regexp, but the checked-out `build.js` contains no HTML-tag regexp. It validates an exact fixed footer and embeds only the fixed repository script list.
 
 The alert commit is not present in the shallow local checkout, and the observed source line differs from the alert location. Node tests and the offline build pass. No source edit is needed because the reported implementation is no longer present; the finding is recorded as stale or false positive rather than suppressed by source changes. Exact model, effort and token counts are unknown.
+
+## DP-010
+
+12 December 2026 · 15:01 UTC checkpoint · 6762be0 · Review and Test · #5 E1 E2 E3 E5. Paraphrased prompt to resume the open backlog. Review privacy and coverage boundaries with synthetic records, rank findings, require explicit calendar completeness before proposing time and test offline rendering. Use GitHub for review history and Node and Chromium for repeatable checks. GPT-6 family per session, exact model, effort, tokens and duration unknown.
+
+The missing-coverage test failed before the change. All 36 planner cases then passed. Offline Chromium passed at 320, 390, 768 and 1280 pixels. See [ranked findings](privacy-review.md).

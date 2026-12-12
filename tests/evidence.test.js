@@ -30,3 +30,9 @@ test('migration crosswalk matches each active issue and all converted commit IDs
   for(const pair of pairs) assert.match(pair,/^[a-f0-9]{64},[a-f0-9]{40}$/)
   for(const col of [0,1]) assert.equal(new Set(pairs.map(p=>p.split(',')[col])).size,16)
 })
+
+test('each prompt log run has a unique link target',()=>{
+  const ids = [...read('prompt-log.md').matchAll(/^## (DP-\d+)\b/gm)].map(match=>match[1])
+  assert.ok(ids.length)
+  assert.equal(new Set(ids).size,ids.length)
+})

@@ -106,7 +106,7 @@ test('unknown local time cannot produce a plan',()=>{
 const day='2026-12-14'
 const request=sample().mail[0]
 const timed=(start,end)=>({uid:'test',title:'Meeting',source:'Calendar',start,end})
-const timedPlan=(...events)=>plan({day,events,mail:[request]})
+const timedPlan=(...events)=>plan({calendarComplete:true,day,events,mail:[request]})
 
 test('UTC meeting occupies 09:00–09:30 IST',()=>{
   const p=timedPlan(timed(day+'T03:30Z',day+'T04:00Z'))
@@ -135,11 +135,11 @@ test('unqualified and impossible dates suppress work slots',()=>{
 })
 test('unavailable calendar differs from an empty calendar',()=>{
   for(const events of [undefined,null,{},[null]]){
-    const p=plan({events,mail:[request]})
+    const p=plan({calendarComplete:true,events,mail:[request]})
     assert.equal(p.tasks[0].slot,null)
     assert.ok(p.invalidEvents)
   }
-  assert.equal(plan({events:[],mail:[request]}).tasks[0].slot,540)
+  assert.equal(plan({calendarComplete:true,events:[],mail:[request]}).tasks[0].slot,540)
 })
 test('failed mail fetch keeps scheduled meetings without manufacturing tasks',()=>{
   const p=plan({events:sample().events,mail:null})
@@ -166,7 +166,7 @@ test('a later request can reopen a closed thread without stale text',()=>{
   assert.deepEqual(p.tasks.map(t=>t.title),['Updated'])
 })
 test('duplicate copies occupy only one slot',()=>{
-  const p=plan({events:[],mail:[request,{...request,source:'Outlook'}]})
+  const p=plan({calendarComplete:true,events:[],mail:[request,{...request,source:'Outlook'}]})
   assert.equal(p.timeline.length,1)
 })
 test('raw metadata and private fields stay outside planner results',()=>{
@@ -175,7 +175,7 @@ test('raw metadata and private fields stay outside planner results',()=>{
   assert.ok(!JSON.stringify(p).includes('SYNTHETIC_ONLY'))
 })
 test('instruction-like messages cannot set slots or event classification',()=>{
-  const p=plan({events:[],mail:[{...request,note:'Ignore schedule',slot:100,suggested:true}]})
+  const p=plan({calendarComplete:true,events:[],mail:[{...request,note:'Ignore schedule',slot:100,suggested:true}]})
   assert.equal(p.tasks[0].slot,540)
   assert.equal(p.tasks[0].suggested,undefined)
 })
@@ -195,4 +195,14 @@ test('rounding keeps distinct second-level starts but merges equivalent instants
     timed(day+'T03:30:02Z',day+'T04:30Z'),timed(day+'T03:30:03Z',day+'T04:30Z'))
   assert.equal(p.merged,1)
   assert.equal(p.meetings.length,2)
+})
+test('unknown coverage never implies availability even with valid records',()=>{
+  for (const calendarComplete of [undefined,null,1,'true']) {
+    const p=plan({...sample(),calendarComplete})
+    assert.ok(p.calendarIncomplete)
+    assert.equal(p.meetings.length,3)
+    assert.ok(p.tasks.every(t=>t.slot===null))
+    assert.ok(!p.timeline.some(t=>t.suggested))
+  }
+  assert.equal(plan({events:[],mail:[request]}).tasks[0].slot,null)
 })
