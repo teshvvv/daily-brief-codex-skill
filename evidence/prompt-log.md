@@ -85,3 +85,9 @@ All 38 planner cases passed. Offline Chromium verified the ranking details, upda
 12 December 2026 · 16:16 UTC checkpoint · 21e1c83 · #10 A8 A9 · Test and Document. Paraphrased request to continue with three grounded questions and reproducible results. Compare a Codex-written example with deterministic answers from the same fictional regular day. Check completion, conflicts, rescheduling and incomplete coverage in Chromium. Use Node for labelled extraction counts. GPT-6 family per session, exact model, effort, duration and token counts unknown.
 
 [Results and reproduction](questions.md). An initial browser run repeated the keyboard test after changing focus. Removed the duplicate call and retained the original full keyboard test. Seven cases passed at all four widths. Extraction matched five of five labels. Model examples were not independently scored.
+
+## DP-014
+
+12 December 2026 · 16:54 UTC checkpoint · 57c8eac · #4 C5 C6 C7 C8 · Review and Automate. Paraphrased request to document the Codex review, apply the skill to fictional inputs and verify unattended execution. Use GitHub review and Actions records, read-only schedule metadata and a fixture-only skill walkthrough. Keep private task details out of Git. GPT-6 family per session, exact model, reasoning effort, elapsed time and token counts unknown.
+
+[Review, output and status](skill-run.md). Verified the P3 disposition and automated push run. The fictional output retained the conflict and withheld work slots. Personal schedule enabled with no completed run at inspection.
