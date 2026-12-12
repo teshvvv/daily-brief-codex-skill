@@ -16,4 +16,4 @@ Reviewed the synthetic planner, renderer, build, workflow and private skill inst
 - Completion state lives in memory. The renderer uses textContent for source text. Browser tests insert fictional markup and verify that it creates no links or images.
 - The [builder](../build.js) reads a fixed list of scripts. CI uses read-only repository permissions and compares the offline artifact with the tracked release. The public artifact contains the fixture and must never contain a personal briefing.
 
-[Run record](prompt-log.md#dp-009) · [Issue and linked pull request](https://github.com/teshvvv/daily-brief-codex-skill/issues/5). Independent Codex review pending at publication.
+[Run record](prompt-log.md#dp-010) · [Issue and linked pull request](https://github.com/teshvvv/daily-brief-codex-skill/issues/5). [Codex review](https://github.com/teshvvv/daily-brief-codex-skill/pull/20#issuecomment-7653833812) requested for 563361b. See the linked record for current status.

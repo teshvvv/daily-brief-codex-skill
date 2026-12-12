@@ -60,7 +60,7 @@ Both builds matched their respective checked-in releases with cmp. Node tests an
 
 The alert commit is not present in the shallow local checkout, and the observed source line differs from the alert location. Node tests and the offline build pass. No source edit is needed because the reported implementation is no longer present; the finding is recorded as stale or false positive rather than suppressed by source changes. Exact model, effort and token counts are unknown.
 
-## DP-009
+## DP-010
 
 12 December 2026 · 15:01 UTC checkpoint · 6762be0 · Review and Test · #5 E1 E2 E3 E5. Paraphrased prompt to resume the open backlog. Review privacy and coverage boundaries with synthetic records, rank findings, require explicit calendar completeness before proposing time and test offline rendering. Use GitHub for review history and Node and Chromium for repeatable checks. GPT-6 family per session, exact model, effort, tokens and duration unknown.
 

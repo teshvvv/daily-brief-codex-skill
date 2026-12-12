@@ -11,7 +11,7 @@ Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/dail
 Use this repository for current work. The live demo runs from this repository. Historical CI records retain their original URLs. The downloadable release and active backlog are here.
 
 ## Development records
-[Privacy and calendar coverage review](privacy-review.md) · [DP-009](prompt-log.md#dp-009)
+[Privacy and calendar coverage review](privacy-review.md) · [DP-010](prompt-log.md#dp-010)
 
 [Accessibility and browser CI](prompt-log.md#dp-006) · [Keyboard tests](../tests/accessibility.py) · [Issue 7](https://github.com/teshvvv/daily-brief-codex-skill/issues/7)
 
