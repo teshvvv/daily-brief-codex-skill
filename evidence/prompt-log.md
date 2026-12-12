@@ -47,3 +47,9 @@ The [first hosted browser run](https://github.com/teshvvv/daily-brief-codex-skil
 ## DP-007
 
 12 December 2026 · Document · Pause engineering work, match and close old tracking copies, then resume. GitHub REST reads verified the title, milestone and destination state before each closure, and the comments and final count afterwards. See the [crosswalk](migration.md). Exact timing, token counts and effort unknown.
+
+## DP-008
+
+12 December 2026 · 13:48 UTC checkpoint · Review, Fix, Test · Paraphrased request to close legacy PR 15 and trace alert 1 to the migrated project. Compare the reported build line with both main branches, restrict bundling to the three known files and verify each offline release stays byte-identical. GitHub CLI for cross-repository checks and Node for synthetic template tests. GPT-6 family per session, exact model, effort and tokens unknown.
+
+Both builds matched their respective checked-in releases with cmp. Node tests and offline Chromium passed at 1280 and 390 pixels in both repositories, plus 768 and 320 in the active project. GitHub denied direct alert reads, so the alert states remain unknown.
