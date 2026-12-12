@@ -10,6 +10,7 @@
 | [DP-010](prompt-log.md#dp-010) | 2026-12-12 | Review, Test | Codex, GPT-6 family per session description | Unknown | Synthetic regression and browser checks. Token counts and elapsed time unknown. |
 | [DP-011](prompt-log.md#dp-011) | 2026-12-12 | Build, Test | Codex, GPT-6 family per session description | Unknown | Node baseline only. Effort comparison unavailable. Tokens and duration unknown. |
 | [DP-012](prompt-log.md#dp-012) | 2026-12-12 | Build, Test | Codex, GPT-6 family per session description | Unknown | Offline browser and planner checks. Token counts and elapsed time unknown. |
+| [DP-013](prompt-log.md#dp-013) | 2026-12-12 | Test, Document | Codex, GPT-6 family per session description | Unknown | Fictional questions and deterministic checks. Tokens and duration unknown. |
 | [DP-006](prompt-log.md#dp-006) | 2026-12-12 | Test and Automate · E7 E8 | Codex, GPT-6 family per session description | Unknown | Chromium for keyboard and layout, computed colors for contrast and Actions for repeatability. |
 | [DP-005](prompt-log.md#dp-005) | 2026-12-12 | Build and Test · E4 E6 | Codex, GPT-6 family per session description | Unknown | Compare synthetic planner outputs with Node assertions and verify the actual browser rendering with Chromium. |
 | [DP-004](prompt-log.md#dp-004) | 2026-12-12 | Ship | Codex, GPT-6 family per session description | Unknown | Verify the user configuration via GitHub and check deployed assets against the build. |

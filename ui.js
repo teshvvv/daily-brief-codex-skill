@@ -9,9 +9,35 @@ function add(parent,tag,text,style=''){
 }
 const normalRecap=byId('recap').cloneNode(true)
 let done=[]
+const questions=document.querySelectorAll('#ask button')
+let question='first', currentPlan
+function showAnswer({tasks,meetings,invalidMail,calendarIncomplete}){
+  for(const button of questions) button.setAttribute('aria-pressed',String(button.dataset.question===question))
+  const task=tasks[0]
+  const meeting=meetings.find(m=>m.end>540)
+  let answer
+  if(question==='meeting'){
+    answer=meeting ? meeting.title+' · '+time(meeting.start)+'–'+time(meeting.end)+' · '+meeting.sources.join(' + ')+
+      (meeting.conflict ? '. Overlaps another meeting.' : '') : 'No remaining meetings in the available records.'
+  } else if(!task){
+    answer=invalidMail ? 'Check mail coverage before choosing a task.' : 'All listed tasks are complete.'
+  } else if(question==='first'){
+    answer=task.title+' · Due '+time(task.due)+' · '+task.source+'. '+task.note
+  } else {
+    const slot=task.slot===null ? task.reason : 'Suggested '+time(task.slot)+'–'+time(task.slot+task.minutes)
+    answer=slot+'. '+task.title+' needs '+task.minutes+' minutes by '+time(task.due)+' ('+task.source+').'
+    if(!calendarIncomplete) answer+=' Checked Outlook and Google calendars.'
+  }
+  if(calendarIncomplete) answer+=' Calendar coverage is partial. Suggested times are paused.'
+  if(invalidMail && task) answer+=' Mail coverage is partial.'
+  byId('answer').textContent=answer
+}
+for(const button of questions) button.onclick=()=>{question=button.dataset.question;showAnswer(currentPlan)}
 function render(){
   const data=sample(byId('mode').value)
   const {tasks,timeline,meetings,merged,invalidEvents,invalidMail,calendarIncomplete}=plan({...data,done:done.map(item=>item.thread)})
+  currentPlan={tasks,meetings,invalidMail,calendarIncomplete}
+  showAnswer(currentPlan)
   if(data.recap) byId('recap').textContent=data.recap
   else byId('recap').replaceWith(normalRecap.cloneNode(true))
   byId('recap').hidden=Boolean(invalidMail)
@@ -67,5 +93,5 @@ function render(){
   byId('coverage').textContent=(invalidMail?'Partial mail':'Gmail and Outlook mail')+' · '+(calendarIncomplete?'Partial calendar coverage':'Outlook and Google calendars')+' · '+merged+(merged===1?' duplicate event merged':' duplicate events merged')
 }
 byId('mode').onchange=()=>{done=[];render()}
-byId('reset').onclick=()=>{byId('mode').value='normal'; done=[]; render()}
+byId('reset').onclick=()=>{byId('mode').value='normal'; question='first'; done=[]; render()}
 render()

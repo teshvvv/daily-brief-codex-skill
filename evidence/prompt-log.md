@@ -79,3 +79,9 @@ Frozen fixture 2abb32f yielded five exact matches with zero missed or extra pred
 On the regular day, open each priority to compare its source, reason and deadline. Switch to Morning updates. Two explicit closures remove the invoice and venue tasks. Both calendar copies now show 09:15. The 30-minute proof task cannot fit in 15 minutes. These are curated snapshots, with no live messages, payment verification or calendar writes. The planner consumes priority and closure flags supplied by the fixture. The reschedule assumes both calendars have refreshed.
 
 All 38 planner cases passed. Offline Chromium verified the ranking details, updated scenario, overlap warning, missing coverage and reset at 320, 390, 768 and 1280 pixels. Lowest sampled contrast ratio 5.36.
+
+## DP-013
+
+12 December 2026 · 16:16 UTC checkpoint · 21e1c83 · #10 A8 A9 · Test and Document. Paraphrased request to continue with three grounded questions and reproducible results. Compare a Codex-written example with deterministic answers from the same fictional regular day. Check completion, conflicts, rescheduling and incomplete coverage in Chromium. Use Node for labelled extraction counts. GPT-6 family per session, exact model, effort, duration and token counts unknown.
+
+[Results and reproduction](questions.md). An initial browser run repeated the keyboard test after changing focus. Removed the duplicate call and retained the original full keyboard test. Seven cases passed at all four widths. Extraction matched five of five labels. Model examples were not independently scored.

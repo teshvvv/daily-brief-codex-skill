@@ -13,6 +13,11 @@ article label{display:block}
 summary{min-height:24px}
 @media(max-width:900px){.hero:after{display:none}.hero div{width:100%}}
 @media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:14px}.hero div{width:100%}.hero:after{display:none}.hero,section{padding:18px}.event{grid-template-columns:1fr}nav{gap:8px}}
+#ask{margin-top:22px}
+#ask button[aria-pressed="true"]{background:#d6eee4;color:#123f37;border-color:#123f37}
+#ask button:focus-visible{outline-offset:4px}
+#ask .questions{display:flex;flex-wrap:wrap;gap:10px}
+#answer{margin:16px 0 0;padding:12px 16px;background:#f5f8f6;border-left:4px solid #17584c}
 </style>
 <main>
 <header><strong><span aria-hidden="true">◒</span> &nbsp;DayPilot</strong><small>Offline demo · Fictional data</small></header>
@@ -23,6 +28,15 @@ summary{min-height:24px}
 <section aria-labelledby="priorities"><div class="row"><h2 id="priorities">Top priorities</h2><small id="count" role="status" aria-atomic="true"></small></div><div id="tasks"></div></section>
 <section aria-labelledby="schedule"><div class="row"><h2 id="schedule">Today’s plan</h2><small>India time</small></div><div id="timeline"></div></section>
 </div>
+<section id="ask" aria-labelledby="ask-title">
+<div class="row"><h2 id="ask-title">Ask about this day</h2><small>Rule-based simulation · Fictional sources · IST</small></div>
+<div class="questions">
+<button data-question="first">What should I do first?</button>
+<button data-question="meeting">What’s my next meeting?</button>
+<button data-question="fit">When can I fit the top task?</button>
+</div>
+<p id="answer" aria-live="polite"></p>
+</section>
 <footer><span id="recap"><b>Since yesterday</b> · Two requests carried over. The travel thread closed at 08:20. One promotion filtered.</span><p id="coverage"></p><small>Check off a task to replan locally. No messages or calendar entries change. Refreshing clears progress.</small></footer>
 </main>
 <script>
@@ -178,9 +192,35 @@ function add(parent,tag,text,style=''){
 }
 const normalRecap=byId('recap').cloneNode(true)
 let done=[]
+const questions=document.querySelectorAll('#ask button')
+let question='first', currentPlan
+function showAnswer({tasks,meetings,invalidMail,calendarIncomplete}){
+  for(const button of questions) button.setAttribute('aria-pressed',String(button.dataset.question===question))
+  const task=tasks[0]
+  const meeting=meetings.find(m=>m.end>540)
+  let answer
+  if(question==='meeting'){
+    answer=meeting ? meeting.title+' · '+time(meeting.start)+'–'+time(meeting.end)+' · '+meeting.sources.join(' + ')+
+      (meeting.conflict ? '. Overlaps another meeting.' : '') : 'No remaining meetings in the available records.'
+  } else if(!task){
+    answer=invalidMail ? 'Check mail coverage before choosing a task.' : 'All listed tasks are complete.'
+  } else if(question==='first'){
+    answer=task.title+' · Due '+time(task.due)+' · '+task.source+'. '+task.note
+  } else {
+    const slot=task.slot===null ? task.reason : 'Suggested '+time(task.slot)+'–'+time(task.slot+task.minutes)
+    answer=slot+'. '+task.title+' needs '+task.minutes+' minutes by '+time(task.due)+' ('+task.source+').'
+    if(!calendarIncomplete) answer+=' Checked Outlook and Google calendars.'
+  }
+  if(calendarIncomplete) answer+=' Calendar coverage is partial. Suggested times are paused.'
+  if(invalidMail && task) answer+=' Mail coverage is partial.'
+  byId('answer').textContent=answer
+}
+for(const button of questions) button.onclick=()=>{question=button.dataset.question;showAnswer(currentPlan)}
 function render(){
   const data=sample(byId('mode').value)
   const {tasks,timeline,meetings,merged,invalidEvents,invalidMail,calendarIncomplete}=plan({...data,done:done.map(item=>item.thread)})
+  currentPlan={tasks,meetings,invalidMail,calendarIncomplete}
+  showAnswer(currentPlan)
   if(data.recap) byId('recap').textContent=data.recap
   else byId('recap').replaceWith(normalRecap.cloneNode(true))
   byId('recap').hidden=Boolean(invalidMail)
@@ -236,7 +276,7 @@ function render(){
   byId('coverage').textContent=(invalidMail?'Partial mail':'Gmail and Outlook mail')+' · '+(calendarIncomplete?'Partial calendar coverage':'Outlook and Google calendars')+' · '+merged+(merged===1?' duplicate event merged':' duplicate events merged')
 }
 byId('mode').onchange=()=>{done=[];render()}
-byId('reset').onclick=()=>{byId('mode').value='normal'; done=[]; render()}
+byId('reset').onclick=()=>{byId('mode').value='normal'; question='first'; done=[]; render()}
 render()
 
 </script>
