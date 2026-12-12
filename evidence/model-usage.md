@@ -1,0 +1,20 @@
+# Model usage and decisions
+
+## Register
+
+| Run | Date (IST) | Work | Model evidence | Effort | Choice and validation |
+| --- | --- | --- | --- | --- | --- |
+| [DP-001](prompt-log.md#dp-001) | 2026-12-12 | Plan and Document · C1–C3, C9 | Codex, GPT-6 family per session description. Exact variant unavailable. | Unknown, no visible selector | Used the existing session to organize requirements. Checked coverage with sets and GitHub API reads because counting IDs and verifying links have exact answers. |
+
+Earlier work is summarized in the [original record](CODEX-EVIDENCE-PACK.md#model-and-effort-record). Do not infer historic settings from current defaults, response length or latency.
+
+## Before choosing a setting
+
+Prefer deterministic checks for IDs, dates, counts and file integrity. When settings are selectable, start low for bounded formatting, medium for test design and high for cross-provider ambiguity or security review. These are proposed choices. Record the visible selection and why before running. If a setting is hidden, record unknown. Log any change separately, including the observed failure that motivated it.
+
+## Controlled experiment protocol · C4 · pending
+
+1. Freeze the fixture commit, labeled answers, prompt, model, tool access and output schema. Include duplicate requests, revised deadlines, resolved threads and irrelevant mail.
+2. If the client exposes at least two effort levels, alternate their order over three fresh sessions per level. Hold other variables fixed. If unavailable, record the limitation and leave the comparison open.
+3. Match each extracted action to one reference thread and deadline. Extra copies count as false positives. Missing references count as false negatives. Report raw counts, precision and recall, marking zero denominators undefined.
+4. Report median elapsed time, correction counts and tokens only where measured. Retain failures. Compare quality before cost and record the decision. Small samples describe only these fixtures.

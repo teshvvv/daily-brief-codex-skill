@@ -4,6 +4,12 @@
 
 Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0)
 
+## Development records
+
+[Work plan and issues](backlog.md) · [Model usage and decision rules](model-usage.md) · [Prompt log](prompt-log.md) · [Run template](run-template.md)
+
+The eight-stage table below records v1. The work plan contains proposed v2 activities. A planned experiment is not evidence of a result.
+
 ## Problem and decisions
 
 A morning scan across multiple inboxes can turn one invitation into several apparent commitments. An unavailable calendar can look like free time. DayPilot asks what needs a reply and when there is enough verified time to do it. The builder chose an on-demand skill, separate scheduling and public distribution. All examples and results here use fictional data or public build artifacts.
