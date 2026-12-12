@@ -103,3 +103,9 @@ No selectable effort trials were run. The [audit](model-usage.md#c4-availability
 12 December 2026 · 17:02 UTC checkpoint · ae59be1 · #13 E9 E10 A10 · Ship. Paraphrased request to package the release after #3. Target v2.0.0 with a narrated fictional demo, clean archive, checksum, offline browser checks and live URL verification. Use Chromium, Piper, FFmpeg and GitHub releases. GPT-6 family per session, exact model, effort, token counts and duration unknown.
 
 A clean candidate archive passed 50 Node tests, byte comparison, offline Chromium at four widths and a loopback server check. Browser policy blocked file navigation. Offline checks loaded the standalone HTML content directly. The recording used twelve browser views and local synthetic narration. FFmpeg decoded the final 119.8-second H.264/AAC file. See [transcript](../docs/walkthrough.md) and [release issue](https://github.com/teshvvv/daily-brief-codex-skill/issues/13) for publication checks.
+
+## DP-017
+
+12 December 2026 · 17:24 UTC checkpoint · 6045c44 · #14 C10 · Document and Ship. Paraphrased request to prioritize the submission audit. Check official criteria, public links, eight stages, privacy and model records, then prepare a human checklist. Use GitHub, anonymous HTTP, Node and offline Chromium. GPT-6 family per session description, exact ID, effort, duration and token counts unknown.
+
+[Audit and human checklist](submission.md). All eight stages have public evidence. Replaced legacy CI links in the stage table and updated reproduction counts. The released ZIP passed 50 tests and four offline widths. No submission was made.

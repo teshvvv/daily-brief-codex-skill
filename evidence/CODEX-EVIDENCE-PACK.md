@@ -4,6 +4,8 @@
 
 Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0)
 
+[Submission checklist and 100-point rubric audit](submission.md) · [Model usage and limitations](model-usage.md)
+
 ## Competition repository
 
 [Migration audit](migration.md) · [Conversation register](exchanges.md) · [Git compatibility study](checkout.md) · [SHA mapping](commit-map.csv)
@@ -25,11 +27,11 @@ Use this repository for current work. The live demo runs from this repository. H
 
 [Accessibility and browser CI](prompt-log.md#dp-006) · [Keyboard tests](../tests/accessibility.py) · [Issue 7](https://github.com/teshvvv/daily-brief-codex-skill/issues/7)
 
-[Issue 6](https://github.com/teshvvv/daily-brief-codex-skill/issues/6) expands coverage to 35 planner cases and three evidence checks. See [DP-005](prompt-log.md#dp-005) for time zones and limitations. The original results below describe v1.
+[Issue 6](https://github.com/teshvvv/daily-brief-codex-skill/issues/6) expands coverage to 35 planner cases and three evidence checks. See [DP-005](prompt-log.md#dp-005) for time zones and limitations. These interim counts predate the 2.0 release.
 
 [Work plan and issues](backlog.md) · [Model usage and decision rules](model-usage.md) · [Prompt log](prompt-log.md) · [Run template](run-template.md)
 
-The eight-stage table below records v1. The work plan contains proposed v2 activities. A planned experiment is not evidence of a result.
+The table covers the project through 2.0. Some historical migration records reference the private predecessor. The stage evidence below uses the public project.
 
 ## Problem and decisions
 
@@ -43,10 +45,10 @@ A morning scan across multiple inboxes can turn one invitation into several appa
 | Plan | Separated live interpretation from a deterministic simulation. Kept private data outside the demo. | [Agent instructions](../AGENTS.md) and [architecture](../docs/design.md) |
 | Build | Wrote a portable skill, structured fixtures, a planner and a browser UI. | [Skill](../SKILL.md), [planner](../planner.js), [inputs](../sample.js), [UI](../ui.js) |
 | Test | Ran Node boundary tests and offline Chromium interaction checks. | [Planner tests](../tests/planner.test.js), [browser checks](../tests/browser.py) |
-| Review | Inspected rendered screens, corrected crowded event labels and changed a test that waited for a removed checkbox to verify replanning instead. | [Desktop](../docs/demo-1280.png), [phone](../docs/demo-390.png), [history](https://github.com/teshvvv/daily-brief-codex-skill/commits/main/) |
+| Review | Codex identified a duplicate run identifier. Corrected the links and added a uniqueness test. | [Finding](https://github.com/teshvvv/daily-brief-codex-skill/pull/20#discussion_r4899044430), [disposition](skill-run.md#review-and-correction), [regression](../tests/evidence.test.js) |
 | Document | Wrote installation instructions, assumptions and a judge walkthrough. | [README](../README.md) |
-| Ship | Bundled the UI and planner into a single HTML file. | [Build script](../build.js) and release above |
-| Automate | Configured GitHub Actions to test and build on pushes and pull requests. Scheduling the live skill is separate. | [Workflow](../.github/workflows/check.yml), [failed checkout](https://github.com/teshvvv/daily-brief-skill/actions/runs/48950005691), [successful retry](https://github.com/teshvvv/daily-brief-skill/actions/runs/48950112933) |
+| Ship | Published the runnable archive, narrated walkthrough and checksums. | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0), [changelog](../CHANGELOG.md), [transcript](../docs/walkthrough.md) |
+| Automate | GitHub Actions ran tests, built the offline page and checked release parity on push. | [Workflow](../.github/workflows/check.yml), [public run](https://github.com/teshvvv/daily-brief-codex-skill/actions/runs/48996771641), [scope](skill-run.md#unattended-automation) |
 
 ## Model and effort record
 
@@ -54,14 +56,14 @@ A morning scan across multiple inboxes can turn one invitation into several appa
 | --- | --- | --- | --- |
 | Original brief and skill | Codex, exact model unverified | Unknown | Use language understanding and authorized connectors to interpret unstructured requests |
 | Planning, implementation, review and documentation for the demo | Codex based on GPT-6, exact variant unavailable | Unknown | Turn risks into rules, compare the rendered result with expected behavior and investigate failures |
-| Verification and automation | Same implementation session | Unknown | Delegate repetitive checks to deterministic Node, Chromium and CI tools. The offline demo needs no model calls. |
+| Verification and automation | Codex sessions and deterministic CI | Unknown | Delegate repetitive checks to deterministic Node, Chromium and CI tools. The offline demo needs no model calls. |
 
-Earlier stages are retrospective. The session did not expose a verifiable effort setting. No manual model switch, effort comparison or independent code review is claimed.
+Earlier stages are retrospective. Codex review is documented separately. Exact model variants, reasoning settings and token counts are unknown. The [effort protocol](model-usage.md) has zero completed model trials.
 
 ## Reproduction notes
 
-- All 11 planner checks passed locally. The no-overlap test covers 97 start times for each of three scenarios. Other cases cover date boundaries, drafts, resolved threads, deadlines and cancellations.
-- Browser checks passed at 1280 and 390 CSS pixels. Chromium blocked direct file navigation in the development environment. The test loaded the bundled HTML into an offline page. Physical mobile devices were not tested.
+- The downloaded 2.0 archive passed 50 Node tests across planning, build, commitments and evidence. See the [audit](submission.md#verification-record).
+- Browser checks passed at 320, 390, 768 and 1280 CSS pixels. Chromium blocked direct file navigation in the development environment. The test loaded the bundled HTML into an offline page. Physical mobile devices were not tested.
 - The first workflow checkout could not resolve the 64-character revision. The corrected workflow initializes Git with the matching hash format and verifies the checked-out revision. The retry ran tests, built the HTML and uploaded the artifact.
 - The demo does not evaluate live extraction accuracy or unattended delivery.
 
