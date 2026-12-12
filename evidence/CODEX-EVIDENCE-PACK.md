@@ -11,6 +11,8 @@ Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/dail
 Use this repository for current work. The live demo runs from this repository. Historical CI records retain their original URLs. The downloadable release and active backlog are here.
 
 ## Development records
+[Priority explanations and morning updates](prompt-log.md#dp-012) · [Planner tests](../tests/planner.test.js) · [Browser tests](../tests/browser.py)
+
 [Commitment extraction and frozen evaluation](commitments.md) · [DP-011](prompt-log.md#dp-011)
 
 [Privacy and calendar coverage review](privacy-review.md) · [DP-010](prompt-log.md#dp-010)

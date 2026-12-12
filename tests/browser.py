@@ -17,6 +17,13 @@ with sync_playwright() as pw:
             page.screenshot(path=f"docs/demo-{width}.png", full_page=True)
         layout(page)
         ratios = [contrast(page)]
+        for card, source, due, reason in zip(page.locator("article").all(),
+                ["Gmail", "Outlook", "Gmail"], ["10:00", "12:30", "17:00"],
+                ["Urgent work", "Standard priority", "Standard priority"], strict=True):
+            assert source in card.locator("summary").inner_text()
+            assert "Due " + due in card.inner_text()
+            assert reason in card.locator("details small").text_content()
+            assert card.locator("details p").text_content().strip()
         keyboard(page)
         page.locator("summary").first.click()
         assert page.locator("details p").first.is_visible()
@@ -41,6 +48,16 @@ with sync_playwright() as pw:
         assert page.locator(".event").count() == 3
         assert not page.locator(".suggested").count()
         page.evaluate("window.sample=fixture; render()")
+        page.select_option("#mode", "updates")
+        assert page.locator("article").count() == 1
+        assert "Due 09:15" in page.inner_text("article")
+        assert "No gap before deadline" in page.inner_text("article")
+        assert "09:15–10:15" in page.inner_text("#timeline")
+        assert "payment confirmed" in page.inner_text("#recap")
+        assert "reply sent" in page.inner_text("#recap")
+        layout(page)
+        page.click("#reset")
+        assert "Since yesterday" in page.inner_text("#recap")
         # Inject fictional records through the same render path as the demo.
         page.evaluate("""() => {
           const d=sample('normal')

@@ -69,7 +69,11 @@ function plan({events, mail, day, calendarComplete=false, missing=[], now=540, d
   // Copy only display fields. Never pass raw messages or calendar metadata to the UI.
   const tasks=[...latest.values()].filter(m=>!m.closed && !done.includes(m.thread))
     .sort((a,b)=>a.priority-b.priority || a.due-b.due).slice(0,3)
-    .map(({thread,title,source,note,minutes,due})=>({thread,title,source,note,minutes,due}))
+    .map(({thread,title,source,note,minutes,due,priority})=>({
+      thread,title,source,note,minutes,due,
+      rationale:priority===1 ? 'Urgent work comes first. Earlier deadlines break ties.'
+        : 'Standard priority. Earlier deadlines come first within this group.'
+    }))
   const timeline = [...meetings]
   for (const t of tasks) {
     if (calendarIncomplete) { tSlot(null,'Calendar incomplete'); continue }

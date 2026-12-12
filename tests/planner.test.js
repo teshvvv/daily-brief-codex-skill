@@ -206,3 +206,25 @@ test('unknown coverage never implies availability even with valid records',()=>{
   }
   assert.equal(plan({events:[],mail:[request]}).tasks[0].slot,null)
 })
+
+test('settlement and a completed reply remove only their own tasks',()=>{
+  const data=sample('updates')
+  for(const [thread,status] of [['invoice','settled'],['venue','replied']]){
+    const update=data.mail.find(m=>m.status===status)
+    const before=sample()
+    assert.ok(plan(before).tasks.some(t=>t.thread===thread))
+    before.mail.unshift(update)
+    assert.deepEqual(plan(before).tasks.map(t=>t.thread),
+      ['proof','venue','invoice'].filter(id=>id!==thread))
+  }
+})
+
+test('refreshed calendars move one review and leave no gap for the new deadline',()=>{
+  const p=plan(sample('updates'))
+  assert.deepEqual(p.tasks.map(t=>t.thread),['proof'])
+  assert.equal(p.tasks[0].due,555)
+  assert.equal(p.tasks[0].slot,null)
+  assert.equal(p.tasks[0].reason,'No gap before deadline')
+  assert.deepEqual(p.meetings.map(m=>m.start),[555,780,930])
+  assert.equal(p.merged,1)
+})

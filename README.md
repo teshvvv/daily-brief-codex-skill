@@ -12,6 +12,8 @@ Download the source ZIP from the [runnable release](https://github.com/teshvvv/d
 2. Select **Overlapping meetings**. Both appointments stay visible and a warning identifies the half hour at risk.
 3. Select **Google Calendar offline**. The planner keeps known meetings and withdraws all proposed times. Reset to replay.
 
+4. In the live demo or the current checkout, select **Morning updates**. A payment confirmation and a sent reply clear two tasks. The review moves to 09:15, leaving too little time for the proofs. Expand **Why this matters** to see the source and ranking rule. The demo uses fictional snapshots with explicit completion flags.
+
 ![DayPilot with fictional mail and a consolidated timeline](docs/demo-1280.png)
 
 [Phone view](docs/demo-390.png) · [Architecture](docs/design.md) · [Codex evidence pack](evidence/CODEX-EVIDENCE-PACK.md) · [CI runs](https://github.com/teshvvv/daily-brief-codex-skill/actions)
