@@ -32,10 +32,13 @@ function instant(value) {
 
 function interval(event, midnight) {
   let {start,end}=event
+  let occurrenceMs
   if (typeof start==='string' || typeof end==='string') {
     const from=instant(start), to=instant(end)
     if (!Number.isFinite(midnight) || !(from<to)) return null
-    start=Math.floor((from-midnight)/60000)
+    // Preserve occurrence identity before clipping to visible planning minutes.
+    occurrenceMs=from-midnight
+    start=Math.floor(occurrenceMs/60000)
     end=Math.ceil((to-midnight)/60000)
     if (end<=0 || start>=1440) return {outside:true}
     start=Math.max(0,start)
@@ -43,7 +46,7 @@ function interval(event, midnight) {
   }
   if (!Number.isInteger(start) || !Number.isInteger(end) ||
       start<0 || end>1440 || start>=end) return null
-  return {start,end}
+  return {start,end,occurrenceMs:occurrenceMs ?? start*60000}
 }
 
 function plan({events, mail, day, calendarComplete=true, missing=[], now=540, done=[]}) {
@@ -60,7 +63,7 @@ function plan({events, mail, day, calendarComplete=true, missing=[], now=540, do
     if (span.outside) continue
     const {start,end}=span
     const key=typeof e.uid==='string' && e.uid.trim()
-      ? JSON.stringify([e.uid,start]) : Symbol()
+      ? JSON.stringify([e.uid,span.occurrenceMs]) : Symbol()
     const old=copies.get(key)
     if (old) {
       old.end=Math.max(old.end,end)

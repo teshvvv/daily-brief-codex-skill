@@ -12,7 +12,7 @@ Use this repository for current work. The live demo runs from this repository. H
 
 ## Development records
 
-[Issue 6](https://github.com/teshvvv/daily-brief-codex-skill/issues/6) expands coverage to 33 planner cases and three evidence checks. See [DP-005](prompt-log.md#dp-005) for time zones and limitations. The original results below describe v1.
+[Issue 6](https://github.com/teshvvv/daily-brief-codex-skill/issues/6) expands coverage to 35 planner cases and three evidence checks. See [DP-005](prompt-log.md#dp-005) for time zones and limitations. The original results below describe v1.
 
 [Work plan and issues](backlog.md) · [Model usage and decision rules](model-usage.md) · [Prompt log](prompt-log.md) · [Run template](run-template.md)
 

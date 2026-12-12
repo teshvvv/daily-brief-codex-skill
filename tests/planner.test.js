@@ -184,3 +184,15 @@ test('invalid records do not collapse into an anonymous thread',()=>{
   assert.equal(p.invalidMail,2)
   assert.equal(p.tasks.length,1)
 })
+test('recurring occurrences with distinct pre-clipping starts stay in conflict',()=>{
+  const p=timedPlan(timed('2026-12-13T20:00+05:30',day+'T10:00+05:30'),
+    timed(day+'T00:00+05:30',day+'T11:00+05:30'))
+  assert.equal(p.merged,0)
+  assert.equal(p.meetings.filter(m=>m.conflict).length,2)
+})
+test('rounding keeps distinct second-level starts but merges equivalent instants',()=>{
+  const p=timedPlan(timed(day+'T09:00:02+05:30',day+'T10:00+05:30'),
+    timed(day+'T03:30:02Z',day+'T04:30Z'),timed(day+'T03:30:03Z',day+'T04:30Z'))
+  assert.equal(p.merged,1)
+  assert.equal(p.meetings.length,2)
+})
