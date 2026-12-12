@@ -50,6 +50,7 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 42 | Proceed with the question demo | [DP-013](prompt-log.md#dp-013) separated model examples from tested rule-based answers. | Codex, Node, Chromium |
 | 43 | Address issue 4 | [DP-014](prompt-log.md#dp-014) applied the skill to synthetic messages and verified the review disposition and unattended CI status. Personal delivery pending. | Codex, GitHub, scheduler metadata |
 | 44 | Address issue 3, then package issue 13 | [DP-015](prompt-log.md#dp-015) documented unavailable comparison settings and tested a six-trial scorer. [DP-016](prompt-log.md#dp-016) packaged the narrated release. | Git, Node, Chromium, Piper, FFmpeg |
+| 45 | Prioritize the final rubric audit | [DP-017](prompt-log.md#dp-017) checked the form, stage evidence, public URLs and clean release. | GitHub, HTTP, Node, Chromium |
 
 ## DP-003 · exchange 32
 

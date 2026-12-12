@@ -6,6 +6,8 @@ Turn yesterday’s email and calendar activity into a short plan for today. Ask 
 
 [What changed in 2.0](CHANGELOG.md) · [Walkthrough transcript](docs/walkthrough.md) · [Codex evidence](evidence/CODEX-EVIDENCE-PACK.md)
 
+[Competition submission checklist and rubric audit](evidence/submission.md)
+
 ## Try the offline demo in one minute
 
 Download DayPilot-v2.0.0.zip from the [runnable release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0). Extract the ZIP and open `release/DayPilot.html` in a desktop browser. The same folder includes a [two-minute narrated walkthrough](release/Walkthrough.mp4). No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
