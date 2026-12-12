@@ -2,7 +2,7 @@
 
 [Launch the interactive demo](https://teshvvv.github.io/daily-brief-codex-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
 
-Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0)
+Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.1)
 
 [Submission checklist and 100-point rubric audit](submission.md) · [Model usage and limitations](model-usage.md)
 
@@ -12,10 +12,10 @@ Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/dail
 
 Use this repository for current work. The live demo runs from this repository. Historical CI records retain their original URLs. The downloadable release and active backlog are here.
 
-[Nine-run effort comparison and timing charts](astra.md) · [DP-019](prompt-log.md#dp-019) · Post-release evidence on main
+[Nine-run effort comparison and timing charts](astra.md) · [DP-019](prompt-log.md#dp-019) · Included in v2.0.1
 
 ## Development records
-[2.0 changelog](../CHANGELOG.md) · [Walkthrough transcript](../docs/walkthrough.md) · [DP-016](prompt-log.md#dp-016)
+[2.0.1 changelog](../CHANGELOG.md) · [Walkthrough transcript](../docs/walkthrough.md) · [DP-016](prompt-log.md#dp-016) · [DP-021](prompt-log.md#dp-021)
 
 [Codex review, fictional skill run and verified CI status](skill-run.md) · [DP-014](prompt-log.md#dp-014)
 
@@ -49,7 +49,7 @@ A morning scan across multiple inboxes can turn one invitation into several appa
 | Test | Ran Node boundary tests and offline Chromium interaction checks. | [Planner tests](../tests/planner.test.js), [browser checks](../tests/browser.py) |
 | Review | Codex identified a duplicate run identifier. Corrected the links and added a uniqueness test. | [Finding](https://github.com/teshvvv/daily-brief-codex-skill/pull/20#discussion_r4899044430), [disposition](skill-run.md#review-and-correction), [regression](../tests/evidence.test.js) |
 | Document | Wrote installation instructions, assumptions and a judge walkthrough. | [README](../README.md) |
-| Ship | Published the runnable archive, narrated walkthrough and checksums. | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0), [changelog](../CHANGELOG.md), [transcript](../docs/walkthrough.md) |
+| Ship | Published the runnable archive, narrated walkthrough and checksums. | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.1), [changelog](../CHANGELOG.md), [transcript](../docs/walkthrough.md) |
 | Automate | GitHub Actions ran tests, built the offline page and checked release parity on push. | [Workflow](../.github/workflows/check.yml), [public run](https://github.com/teshvvv/daily-brief-codex-skill/actions/runs/48996771641), [scope](skill-run.md#unattended-automation) |
 
 ## Model and effort record
@@ -69,7 +69,7 @@ The benchmark settings apply only to these nine runs. Earlier development sessio
 
 ## Reproduction notes
 
-- The downloaded 2.0 archive passed 50 Node tests across planning, build, commitments and evidence. See the [audit](submission.md#verification-record).
+- The 2.0.1 release candidate passed 52 Node tests across planning, build, commitments and evidence. See the [audit](submission.md#verification-record).
 - Browser checks passed at 320, 390, 768 and 1280 CSS pixels. Chromium blocked direct file navigation in the development environment. The test loaded the bundled HTML into an offline page. Physical mobile devices were not tested.
 - The first workflow checkout could not resolve the 64-character revision. The corrected workflow initializes Git with the matching hash format and verifies the checked-out revision. The retry ran tests, built the HTML and uploaded the artifact.
 - The demo does not evaluate live extraction accuracy or unattended delivery.

@@ -1,4 +1,4 @@
-# DayPilot 2.0 · Submission audit
+# DayPilot 2.0.1 · Submission audit
 
 12 December 2026 · [Challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) · [Issue 14](https://github.com/teshvvv/daily-brief-codex-skill/issues/14)
 
@@ -25,10 +25,12 @@ Before submitting, confirm individual authorship, that this was a new project st
 | Lifecycle coverage and depth | 30 | The [eight-stage record](CODEX-EVIDENCE-PACK.md#eight-stages) connects the initial risk to acceptance tests, a review correction, release and unattended CI. Early decisions are retrospective. |
 | Codex capability use and fit | 25 | [Skill output and review](skill-run.md) show Codex interpreting a fictional thread and identifying a duplicate evidence ID. Node handles repeatable scoring. The browser demo uses three fixed questions. Live mailbox access and personal delivery were outside this audit. |
 | Model and reasoning-effort discipline | 20 | [Nine reported trials](astra.md) matched 45/45 repeated labels. The [usage register](model-usage.md) distinguishes participant settings from unknown backend details. Order varied from the plan. No speed or cost advantage is established. |
-| Working result and engineering craft | 15 | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.0) passed clean extraction, checksums, 50 tests and four Chromium widths. [Setup](../README.md) covers local serving. Physical device coverage remains unknown. |
+| Working result and engineering craft | 15 | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.1) candidate passed clean extraction, 52 tests and four Chromium widths. [Setup](../README.md) covers local serving. Physical device coverage remains unknown. |
 | Problem worth solving and originality | 10 | [Design](../docs/design.md) addresses duplicate meetings and misleading free time. Switch from Regular day to Google Calendar offline to see known meetings preserved and suggested slots withdrawn. Time savings and market uniqueness have not been measured. |
 
 ## Verification record
+
+The 2.0.1 candidate passed 52 Node tests, build parity and the same four offline widths. See [DP-021](prompt-log.md#dp-021). The original 2.0.0 audit follows.
 
 - At release commit 6045c44, the public repository had 51 reachable commits. The first recorded author date was 12 December 2026. [History](https://github.com/teshvvv/daily-brief-codex-skill/commits/main/), [AGENTS.md](../AGENTS.md), source and [tests](../tests/planner.test.js) are included. Commit dates alone cannot certify eligibility.
 - Anonymous HTTP checks returned 200 for the repository, history, agent instructions, evidence pack, Pages, release, [review PR](https://github.com/teshvvv/daily-brief-codex-skill/pull/20) and [Actions run](https://github.com/teshvvv/daily-brief-codex-skill/actions/runs/48996771641). Historical migration links to the private predecessor may require permission. No required submission link depends on it.
