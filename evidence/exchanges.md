@@ -67,6 +67,8 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 59 | Report run 9 | Light matched five actions. [Results](astra.md) | Node |
 | 60 | Check missing effort values | Verified historical entries and the separate trial record. | GitHub |
 | 61 | Update the summary | [DP-020](prompt-log.md#dp-020) separated reported trial settings from development and CI. | Python, GitHub |
+| 62 | Check the published table | Confirmed the main branch had newer evidence than v2.0.0. | GitHub and HTTP |
+| 63 | Publish v2.0.1 | [DP-021](prompt-log.md#dp-021) packaged the current evidence alongside the existing demo. | GitHub, Node, Chromium |
 
 ## DP-003 · exchange 32
 

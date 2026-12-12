@@ -127,3 +127,9 @@ The [nine-run protocol](astra.md) passed synthetic scoring checks for order, mod
 12 December 2026 · 18:28 UTC checkpoint · 727fcc7 · #3 and #14 follow-up · Document. Paraphrased request to separate historical development, automated checks and participant-reported effort in the summary. Recompute each group from the nine sanitized records. GPT-6 family per session, exact ID, effort and tokens unavailable.
 
 Confirmed three trials per setting, each with five matches and no misses or extras. Median times were 12.84 s for Light, 9.13 s for High and 8.07 s for Ultra.
+
+## DP-021
+
+12 December 2026 · 18:35 UTC checkpoint · 4624961 · Ship. Publish v2.0.1 with the same model and effort record as main. Confirm the archive contains the nine measurements and charts, test offline behavior and verify release links. Git, Node, Chromium and GitHub Releases. GPT-6 family per session description, exact model, effort, duration and tokens unknown.
+
+A clean candidate ZIP passed 52 Node tests, release byte comparison, four offline Chromium widths and local serving. The three benchmark rows, nine measurements and timing chart were present. The Pages scheduling and partial coverage checks also passed.
