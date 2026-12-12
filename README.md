@@ -27,7 +27,21 @@ node tests/planner.test.js
 node build.js
 ```
 
-Open `dist/DayPilot.html`. For optional browser checks, install Python Playwright with `python3 -m pip install playwright`, run `python3 -m playwright install chromium`, then `python3 tests/browser.py`. This refreshes the two screenshots. GitHub Actions runs the planner tests and builds the HTML on pushes and pull requests.
+Open `dist/DayPilot.html`. Run the browser suite from the repository root in a Python virtual environment.
+
+```sh
+python3 -m pip install playwright==1.56.0
+python3 -m playwright install --only-shell chromium
+python3 -B tests/browser.py
+```
+
+Set `CHROMIUM_PATH` to use a local Chromium executable instead. The suite refreshes the desktop and phone screenshots. GitHub Actions runs these checks on pushes and pull requests before uploading the standalone HTML.
+
+## Keyboard and accessibility
+
+Tab to Scenario and use the arrow keys to change examples. Tab to Reset demo and press Enter to restore the initial plan. Space completes a focused checkbox. Enter toggles a focused explanation. After completing a task, focus moves to the next task, the previous task if you finished the last row, or Reset demo when none remain.
+
+[Browser checks](tests/accessibility.py) exercise focus, named regions, timing descriptions, warnings, progress updates, layout and sampled solid-color contrast. These automated checks do not establish full WCAG compliance or replace testing with assistive technology.
 
 ## Live skill
 

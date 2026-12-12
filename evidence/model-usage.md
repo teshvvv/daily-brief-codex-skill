@@ -4,6 +4,7 @@
 
 | Run | Date (IST) | Work | Model evidence | Effort | Choice and validation |
 | --- | --- | --- | --- | --- | --- |
+| [DP-006](prompt-log.md#dp-006) | 2026-12-12 | Test and Automate · E7 E8 | Codex, GPT-6 family per session description | Unknown | Chromium for keyboard and layout, computed colors for contrast and Actions for repeatability. |
 | [DP-005](prompt-log.md#dp-005) | 2026-12-12 | Build and Test · E4 E6 | Codex, GPT-6 family per session description | Unknown | Compare synthetic planner outputs with Node assertions and verify the actual browser rendering with Chromium. |
 | [DP-004](prompt-log.md#dp-004) | 2026-12-12 | Ship | Codex, GPT-6 family per session description | Unknown | Verify the user configuration via GitHub and check deployed assets against the build. |
 | [DP-003](exchanges.md#dp-003--exchange-32) | 2026-12-12 | Ship and Document · migration | Codex, GPT-6 family per session description | Unknown | Compare both repositories with Git and REST, then verify mappings with Node. Token counts unknown. |

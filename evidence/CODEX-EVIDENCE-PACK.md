@@ -11,6 +11,7 @@ Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/dail
 Use this repository for current work. The live demo runs from this repository. Historical CI records retain their original URLs. The downloadable release and active backlog are here.
 
 ## Development records
+[Accessibility and browser CI](prompt-log.md#dp-006) · [Keyboard tests](../tests/accessibility.py) · [Issue 7](https://github.com/teshvvv/daily-brief-codex-skill/issues/7)
 
 [Issue 6](https://github.com/teshvvv/daily-brief-codex-skill/issues/6) expands coverage to 35 planner cases and three evidence checks. See [DP-005](prompt-log.md#dp-005) for time zones and limitations. The original results below describe v1.
 
