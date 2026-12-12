@@ -72,3 +72,17 @@ test('Astra protocol uses the frozen input and three balanced rounds',()=>{
   runs[0].effort='Medium'
   assert.throws(()=>compare(runs))
 })
+
+test('December replay keeps trial numbers and flags deviations from the frozen order',()=>{
+  const compare=require('./compare-effort')
+  const rows=require('../evidence/astra-results.json')
+  // Synthetic replies exercise the scorer. Actual response text stays private.
+  const runs=rows.map(({effort,ms})=>({model:'GPT-6.3 Astra',effort,ms,response:'[]'}))
+  assert.throws(()=>compare(runs))
+  const replay=compare(runs,true)
+  assert.deepEqual(replay.deviations,[4,5,6,8,9])
+  assert.deepEqual(replay.groups.map(g=>g.medianMs),[12840,9130,8070])
+  assert.ok(replay.groups.every(g=>g.medianTokens===null))
+  assert.throws(()=>compare(runs.slice(0,6),true))
+  assert.throws(()=>compare(runs.reverse(),true))
+})

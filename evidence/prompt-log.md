@@ -115,3 +115,9 @@ A clean candidate archive passed 50 Node tests, byte comparison, offline Chromiu
 12 December 2026 · 17:45 UTC checkpoint · be20374 · #3 follow-up. Prepare an exact-label comparison after the participant identified five selectable positions. Verify the frozen prompt and balanced order with Node. The interface displayed GPT-6.3 Astra and Light. This observation cannot identify the runtime for past exchanges. No measured trials, timing or token totals yet.
 
 The [nine-run protocol](astra.md) passed synthetic scoring checks for order, model consistency, malformed replies and duplicates. The combined input matched the frozen files byte for byte. No participant responses were scored.
+
+## DP-019
+
+12 December 2026 · 18:19 UTC checkpoint · b37ec1f · #3 and #14 follow-up. Score nine participant-reported runs against the frozen fictional labels. Preserve actual order and publish counts, times, limitations and recommendations without raw replies. Node for exact matching and Python for descriptive plots. Participant-reported GPT-6.3 Astra settings are separate from the analysis session (GPT-6 family, exact model and effort unknown). Token counts unavailable.
+
+[Results](astra.md). All nine arrays passed, with 45 repeated matches and no misses or extras. Added an explicit replay mode because five positions differed from the plan. Reported order and missing token data limit interpretation.

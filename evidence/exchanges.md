@@ -55,6 +55,16 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 47 | Inspect the displayed model | Identified the selector in the client. | Screenshot |
 | 48 | Inspect the slider | Distinguished the model label and selected Light setting. | Screenshot |
 | 49 | Confirm five slider positions | [DP-018](prompt-log.md#dp-018) prepared three balanced rounds and a combined input. | Node, Git |
+| 50 | Report run 1 | Light matched five actions. | Node |
+| 51 | Report run 2 | High matched five actions. | Node |
+| 52 | Report run 3 | Ultra matched five actions. | Node |
+| 53 | Report another Light response | Scored separately pending number clarification. | Node |
+| 54 | Correct run number | Recorded the Light response as run 4. | File verification |
+| 55 | Report run 5 | High matched five actions. [Results](astra.md) | Node |
+| 56 | Report run 6 | Ultra matched five actions. [Results](astra.md) | Node |
+| 57 | Report run 7 | Ultra matched five actions. [Results](astra.md) | Node |
+| 58 | Report run 8 | High matched five actions. [Results](astra.md) | Node |
+| 59 | Report run 9 | Light matched five actions. [Results](astra.md) | Node |
 
 ## DP-003 · exchange 32
 
