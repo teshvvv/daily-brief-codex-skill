@@ -2,7 +2,13 @@
 
 [Launch the interactive demo](https://teshvvv.github.io/daily-brief-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
 
-Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0)
+Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v1.0.0)
+
+## Competition repository
+
+[Migration audit](migration.md) · [Conversation register](exchanges.md) · [Git compatibility study](checkout.md) · [SHA mapping](commit-map.csv)
+
+Use this repository for current work. The hosted v1 demo and historical CI records remain at their original URLs. The downloadable release and active backlog are here.
 
 ## Development records
 
@@ -22,7 +28,7 @@ A morning scan across multiple inboxes can turn one invitation into several appa
 | Plan | Separated live interpretation from a deterministic simulation. Kept private data outside the demo. | [Agent instructions](../AGENTS.md) and [architecture](../docs/design.md) |
 | Build | Wrote a portable skill, structured fixtures, a planner and a browser UI. | [Skill](../SKILL.md), [planner](../planner.js), [inputs](../sample.js), [UI](../ui.js) |
 | Test | Ran Node boundary tests and offline Chromium interaction checks. | [Planner tests](../tests/planner.test.js), [browser checks](../tests/browser.py) |
-| Review | Inspected rendered screens, corrected crowded event labels and changed a test that waited for a removed checkbox to verify replanning instead. | [Desktop](../docs/demo-1280.png), [phone](../docs/demo-390.png), [history](https://github.com/teshvvv/daily-brief-skill/commits/main/) |
+| Review | Inspected rendered screens, corrected crowded event labels and changed a test that waited for a removed checkbox to verify replanning instead. | [Desktop](../docs/demo-1280.png), [phone](../docs/demo-390.png), [history](https://github.com/teshvvv/daily-brief-codex-skill/commits/main/) |
 | Document | Wrote installation instructions, assumptions and a judge walkthrough. | [README](../README.md) |
 | Ship | Bundled the UI and planner into a single HTML file. | [Build script](../build.js) and release above |
 | Automate | Configured GitHub Actions to test and build on pushes and pull requests. Scheduling the live skill is separate. | [Workflow](../.github/workflows/check.yml), [failed checkout](https://github.com/teshvvv/daily-brief-skill/actions/runs/48950005691), [successful retry](https://github.com/teshvvv/daily-brief-skill/actions/runs/48950112933) |

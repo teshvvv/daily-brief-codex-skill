@@ -1,5 +1,9 @@
 # Prompt and outcome log
 
+## DP-003
+
+Adopt the SHA-1 repository and preserve evidence. See the [exchange register](exchanges.md) and [verified issue crosswalk](migration.md). The initial date comparison caught a one-day shift. Resubmitting each milestone with an evening UTC timestamp restored the original dates. GitHub denied Pages activation. Historical issue and PR links below refer to the original project.
+
 ## DP-001
 
 **12 December 2026 · Plan and Document · [Issue 1](https://github.com/teshvvv/daily-brief-skill/issues/1)**

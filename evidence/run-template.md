@@ -15,3 +15,7 @@
 - Elapsed time, tokens and corrections if measured. Identify missing measurements.
 - Human decision, remaining limitations and next step
 - Privacy check before publishing. Omit private content, secrets and hidden reasoning.
+
+## Per exchange
+
+Record user and assistant summaries separately, UTC start and finish, elapsed time if measured, model family and exact ID, selected effort and source, input, cached, output and reasoning tokens if reported, capability, outcome and artifact. Use unknown for unavailable fields, never zero. Keep raw exports and private data outside Git. Distinguish GitHub event timestamps from conversation timestamps.

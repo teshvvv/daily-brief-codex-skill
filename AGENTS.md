@@ -9,3 +9,5 @@ Run `node --test` and `node build.js`. Open dist/DayPilot.html offline at phone 
 ## Evidence workflow
 
 Start from evidence/backlog.md. Use a focused branch and link its issue in the PR. Before a run, capture the visible settings and a public-safe prompt using evidence/run-template.md. Append results to evidence/prompt-log.md and evidence/model-usage.md. Never reconstruct missing settings. Run `node tests/evidence.test.js` before publishing changes to these records.
+
+Use teshvvv/daily-brief-codex-skill for project work. Update evidence/exchanges.md for each project exchange using the run template. Record observed usage only. Never publish private conversations, registration details, connector outputs or hidden reasoning. Preserve links to historical reviews on the original repository.
