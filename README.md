@@ -4,7 +4,7 @@ Turn yesterday’s email and calendar activity into a short plan for today. Ask 
 
 ## Try the offline demo in one minute
 
-Download **DayPilot.html** from the [runnable release](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0). Open the downloaded file in a desktop browser. No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
+Download the source ZIP from the [runnable release](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0). Extract the ZIP and open `release/DayPilot.html` in a desktop browser. The same folder includes a [21-second walkthrough](release/Walkthrough.mp4). No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
 
 1. Expand **Why this matters**. Compare the 10 AM meeting with its two sources. Check off the proofs and watch the venue task move to 9 AM.
 2. Select **Overlapping meetings**. Both appointments stay visible and a warning identifies the half hour at risk.
