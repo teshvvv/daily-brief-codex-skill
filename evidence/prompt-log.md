@@ -91,3 +91,9 @@ All 38 planner cases passed. Offline Chromium verified the ranking details, upda
 12 December 2026 · 16:54 UTC checkpoint · 57c8eac · #4 C5 C6 C7 C8 · Review and Automate. Paraphrased request to document the Codex review, apply the skill to fictional inputs and verify unattended execution. Use GitHub review and Actions records, read-only schedule metadata and a fixture-only skill walkthrough. Keep private task details out of Git. GPT-6 family per session, exact model, reasoning effort, elapsed time and token counts unknown.
 
 [Review, output and status](skill-run.md). Verified the P3 disposition and automated push run. The fictional output retained the conflict and withheld work slots. Personal schedule enabled with no completed run at inspection.
+
+## DP-015
+
+12 December 2026 · 16:59 UTC checkpoint · 4318242 · #3 C4 · Test. Paraphrased request to address reasoning effort evidence before packaging. Check the frozen inputs and available controls, then test one-to-one scoring with synthetic outputs. GPT-6 family per session, exact ID, effort, tokens and elapsed time unknown.
+
+No selectable effort trials were run. The [audit](model-usage.md#c4-availability-audit--12-december-2026) records limitations. Synthetic scorer checks include malformed output, a duplicate, mixed model IDs and missing metrics.

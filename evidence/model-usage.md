@@ -12,6 +12,7 @@
 | [DP-012](prompt-log.md#dp-012) | 2026-12-12 | Build, Test | Codex, GPT-6 family per session description | Unknown | Offline browser and planner checks. Token counts and elapsed time unknown. |
 | [DP-013](prompt-log.md#dp-013) | 2026-12-12 | Test, Document | Codex, GPT-6 family per session description | Unknown | Fictional questions and deterministic checks. Tokens and duration unknown. |
 | [DP-014](prompt-log.md#dp-014) | 2026-12-12 | Review, Automate | Codex, GPT-6 family per session description | Unknown | Direct skill instructions, GitHub Actions and status lookup. Timing and tokens unknown. |
+| [DP-015](prompt-log.md#dp-015) | 2026-12-12 | Test | GPT-6 family per session description | Unknown | Protocol audit and synthetic scorer tests. No effort trials or usage measurements. |
 | [DP-006](prompt-log.md#dp-006) | 2026-12-12 | Test and Automate · E7 E8 | Codex, GPT-6 family per session description | Unknown | Chromium for keyboard and layout, computed colors for contrast and Actions for repeatability. |
 | [DP-005](prompt-log.md#dp-005) | 2026-12-12 | Build and Test · E4 E6 | Codex, GPT-6 family per session description | Unknown | Compare synthetic planner outputs with Node assertions and verify the actual browser rendering with Chromium. |
 | [DP-004](prompt-log.md#dp-004) | 2026-12-12 | Ship | Codex, GPT-6 family per session description | Unknown | Verify the user configuration via GitHub and check deployed assets against the build. |
@@ -31,3 +32,26 @@ Prefer deterministic checks for IDs, dates, counts and file integrity. When sett
 2. If the client exposes at least two effort levels, alternate their order over three fresh sessions per level. Hold other variables fixed. If unavailable, record the limitation and leave the comparison open.
 3. Match each extracted action to one reference thread and deadline. Extra copies count as false positives. Missing references count as false negatives. Report raw counts, precision and recall, marking zero denominators undefined.
 4. Report median elapsed time, correction counts and tokens only where measured. Retain failures. Compare quality before cost and record the decision. Small samples describe only these fixtures.
+
+## C4 availability audit · 12 December 2026
+
+[Issue 3](https://github.com/teshvvv/daily-brief-codex-skill/issues/3) permits documenting a blocked comparison. The [frozen prompt, messages and labels](commitments.md) match commit 2abb32f. CI checks all three SHA-256 digests. The current conversation reports the GPT-6 family only. It exposes no control for alternating effort in fresh sessions. Codex CLI 0.172.0-alpha.2 was present, but separate agent sessions were outside the permitted execution mode. No standalone API key was configured. The labels were already visible in this session.
+
+| Setting | Completed / planned | Model errors | Median duration | Tokens |
+| --- | --- | --- | --- | --- |
+| Low | 0/3 | Unobserved | Unmeasured | Unknown |
+| High | 0/3 | Unobserved | Unmeasured | Unknown |
+
+No effort recommendation follows from these results. The deterministic extraction check measures fixture behavior only. The comparison remains pending even when this documentation issue closes.
+
+### Repeat with a selectable client
+
+Use six fresh contexts with the same exact model, no tools or repository access, and effort order low, high, high, low, low, high. For each, supply only the contents of prompt.txt followed by inbox.json. Preserve the original answer as a string, including invalid JSON. Keep trial records outside Git. Record the exact model separately with the results. Use null for unavailable measurements. Measure elapsed milliseconds from submission to completion. Count manual corrections required without altering the original answer.
+
+Run `node tests/compare-effort.js < /path/to/trials.json` with a JSON array of six records shaped like this illustrative entry.
+
+```json
+{"model":"exact-model-id","effort":"low","response":"[]","ms":null,"tokens":null,"corrections":null}
+```
+
+The [scorer](../tests/compare-effort.js) rejects mixed models and wrong order. It matches thread, action and deadline once per prediction. Invalid output counts as a failed trial with five misses and undefined precision. Missing measurements suppress that group's median. Inspect per-trial errors before considering timing. Identical inputs across repetitions do not establish performance on other inboxes.
