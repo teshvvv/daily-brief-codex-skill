@@ -65,3 +65,9 @@ The alert commit is not present in the shallow local checkout, and the observed 
 12 December 2026 · 15:01 UTC checkpoint · 6762be0 · Review and Test · #5 E1 E2 E3 E5. Paraphrased prompt to resume the open backlog. Review privacy and coverage boundaries with synthetic records, rank findings, require explicit calendar completeness before proposing time and test offline rendering. Use GitHub for review history and Node and Chromium for repeatable checks. GPT-6 family per session, exact model, effort, tokens and duration unknown.
 
 The missing-coverage test failed before the change. All 36 planner cases then passed. Offline Chromium passed at 320, 390, 768 and 1280 pixels. See [ranked findings](privacy-review.md).
+
+## DP-011
+
+12 December 2026 · 15:04 UTC checkpoint · Build and Test · #8 and #3. Continue the backlog with a deterministic extraction baseline on frozen fixture 2abb32f. Count missed and extra actions with one-to-one matching. Node allows repeatable scoring without provider access. GPT-6 family per session, exact model, reasoning effort, token counts and elapsed time unknown.
+
+Frozen fixture 2abb32f yielded five exact matches with zero missed or extra predictions in both input orders. [Limitations and protocol](commitments.md). No model trials.

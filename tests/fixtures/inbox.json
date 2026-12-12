@@ -1,0 +1,12 @@
+[
+  {"thread":"art","source":"Gmail","at":"08:00","text":"Please send the poster by 12:00."},
+  {"thread":"art","source":"Outlook","at":"08:01","text":"Please send the poster by 12:00."},
+  {"thread":"hall","source":"Outlook","at":"08:05","text":"Could you confirm the room by 13:00?"},
+  {"thread":"hall","source":"Gmail","at":"08:20","text":"Correction: please confirm the room by 11:30 instead."},
+  {"thread":"rail","source":"Gmail","at":"08:12","text":"Please book the tickets by 10:00."},
+  {"thread":"rail","source":"Gmail","at":"08:22","text":"Already booked. No action needed."},
+  {"thread":"expo","source":"Outlook","at":"08:30","text":"I will print the badges by 14:00 and I will check the projector by 14:00.","sent":true},
+  {"thread":"news","source":"Gmail","at":"08:31","text":"Weekend deals end at 16:00. Browse our selection."},
+  {"thread":"vendor","source":"Outlook","at":"08:32","text":"I will deliver the banners by 15:00."},
+  {"thread":"club","source":"Gmail","at":"08:40","text":"Please send the poster by 12:00."}
+]
