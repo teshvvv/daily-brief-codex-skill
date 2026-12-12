@@ -15,6 +15,7 @@
 | [DP-015](prompt-log.md#dp-015) | 2026-12-12 | Test | GPT-6 family per session description | Unknown | Protocol audit and synthetic scorer tests. No effort trials or usage measurements. |
 | [DP-016](prompt-log.md#dp-016) | 2026-12-12 | Ship | GPT-6 family per session description | Unknown | Offline recording, video and archive validation. Tokens and elapsed time unknown. |
 | [DP-017](prompt-log.md#dp-017) | 2026-12-12 | Document, Ship | GPT-6 family per session description | Unknown | Public link checks, fixture tests and release audit. Tokens and duration unknown. |
+| [DP-018](prompt-log.md#dp-018) | 2026-12-12 | Test | GPT-6.3 Astra shown in client | Light shown in screenshot | UI observation only. No benchmark results. |
 | [DP-006](prompt-log.md#dp-006) | 2026-12-12 | Test and Automate · E7 E8 | Codex, GPT-6 family per session description | Unknown | Chromium for keyboard and layout, computed colors for contrast and Actions for repeatability. |
 | [DP-005](prompt-log.md#dp-005) | 2026-12-12 | Build and Test · E4 E6 | Codex, GPT-6 family per session description | Unknown | Compare synthetic planner outputs with Node assertions and verify the actual browser rendering with Chromium. |
 | [DP-004](prompt-log.md#dp-004) | 2026-12-12 | Ship | Codex, GPT-6 family per session description | Unknown | Verify the user configuration via GitHub and check deployed assets against the build. |
@@ -27,6 +28,10 @@ Earlier work is summarized in the [original record](CODEX-EVIDENCE-PACK.md#model
 ## Before choosing a setting
 
 Prefer deterministic checks for IDs, dates, counts and file integrity. When settings are selectable, start low for bounded formatting, medium for test design and high for cross-provider ambiguity or security review. These are proposed choices. Record the visible selection and why before running. If a setting is hidden, record unknown. Log any change separately, including the observed failure that motivated it.
+
+## Current experiment
+
+[Use the nine-run Astra protocol](astra.md). The earlier six-run design below is retained for reproducibility.
 
 ## Controlled experiment protocol · C4 · pending
 

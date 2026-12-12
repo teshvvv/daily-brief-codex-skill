@@ -1,10 +1,13 @@
 const {score}=require('../commitments')
 const labels=require('./fixtures/expected.json')
-const order=['low','high','high','low','low','high']
+const astra=['Light','High','Ultra','High','Ultra','Light','Ultra','Light','High']
+const legacy=['low','high','high','low','low','high']
 const median=xs=>xs.every(Number.isFinite) ? [...xs].sort((a,b)=>a-b)[1] : null
 
 function compare(runs){
-  if(!Array.isArray(runs)||runs.length!==order.length) throw Error('Expected six trials')
+  if(!Array.isArray(runs)||![6,9].includes(runs.length)) throw Error('Expected six legacy or nine Astra trials')
+  const order=runs.length===9 ? astra : legacy
+  if(order===astra && runs[0]?.model!=='GPT-6.3 Astra') throw Error('Verify the Astra model label')
   const rows=runs.map((r,i)=>{
     if(!r || typeof r.model!=='string'||!r.model.trim()||r.model!==runs[0].model||r.effort!==order[i])
       throw Error('Use one model and the frozen effort order')
@@ -19,10 +22,13 @@ function compare(runs){
     const {hits,extra,missed,precision,recall}=score(valid?predictions:[],labels)
     return {trial:i+1,effort:r.effort,valid,hits,extra:extra.length,missed:missed.length,precision,recall}
   })
-  const groups=['low','high'].map(effort=>{
+  const groups=[...new Set(order)].map(effort=>{
     const batch=runs.filter(r=>r.effort===effort)
     const measurements=rows.filter(row=>row.effort===effort)
-    return {effort,failed:measurements.filter(row=>!row.valid).length,
+    const total=key=>measurements.reduce((sum,row)=>sum+row[key],0)
+    const hits=total('hits'),extra=total('extra'),missed=total('missed')
+    return {effort,hits,extra,missed,precision:hits+extra ? hits/(hits+extra) : null,
+      recall:hits/(hits+missed),failed:measurements.filter(row=>!row.valid).length,
       medianMs:median(batch.map(r=>r.ms)),medianTokens:median(batch.map(r=>r.tokens)),
       medianCorrections:median(batch.map(r=>r.corrections))}
   })

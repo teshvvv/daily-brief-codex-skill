@@ -109,3 +109,9 @@ A clean candidate archive passed 50 Node tests, byte comparison, offline Chromiu
 12 December 2026 · 17:24 UTC checkpoint · 6045c44 · #14 C10 · Document and Ship. Paraphrased request to prioritize the submission audit. Check official criteria, public links, eight stages, privacy and model records, then prepare a human checklist. Use GitHub, anonymous HTTP, Node and offline Chromium. GPT-6 family per session description, exact ID, effort, duration and token counts unknown.
 
 [Audit and human checklist](submission.md). All eight stages have public evidence. Replaced legacy CI links in the stage table and updated reproduction counts. The released ZIP passed 50 tests and four offline widths. No submission was made.
+
+## DP-018
+
+12 December 2026 · 17:45 UTC checkpoint · be20374 · #3 follow-up. Prepare an exact-label comparison after the participant identified five selectable positions. Verify the frozen prompt and balanced order with Node. The interface displayed GPT-6.3 Astra and Light. This observation cannot identify the runtime for past exchanges. No measured trials, timing or token totals yet.
+
+The [nine-run protocol](astra.md) passed synthetic scoring checks for order, model consistency, malformed replies and duplicates. The combined input matched the frozen files byte for byte. No participant responses were scored.
