@@ -7,7 +7,7 @@ function sample(mode) {
     {uid:'retro',title:'Team retrospective',start:930,end:975,source:outlook}
   ]
   if(mode==='collision') events.push({uid:'client',title:'Client check-in',start:630,end:690,source:google})
-  return {day:'2026-12-14',events,missing:mode==='offline'?[google]:[],mail:[
+  return {calendarComplete:mode!=='offline',day:'2026-12-14',events,missing:mode==='offline'?[google]:[],mail:[
     {thread:'proof',source:'Gmail',at:-420,title:'Send the revised proofs',priority:1,due:600,minutes:30,note:'Mira requested the final proofs yesterday at 17:00. The team needs them for the design review.'},
     {thread:'venue',source:'Outlook',at:490,title:'Confirm the workshop venue',priority:2,due:750,minutes:45,note:'The venue is holding the room until 12:30. Confirm capacity and reply to the coordinator.'},
     {thread:'invoice',source:'Gmail',at:-510,title:'Check the printer invoice',priority:2,due:1020,minutes:20,note:'The invoice arrived yesterday. Compare the print quantity with the approved quote before close of business.'},

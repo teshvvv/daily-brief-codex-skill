@@ -36,6 +36,11 @@ with sync_playwright() as pw:
                 assert not page.locator(".suggested").count()
         page.click("#reset")
         assert not page.locator("#alert").is_visible()
+        page.evaluate("window.fixture=sample; window.sample=mode=>({...fixture(mode),calendarComplete:undefined}); render()")
+        assert "Partial calendar coverage" in page.inner_text("#coverage")
+        assert page.locator(".event").count() == 3
+        assert not page.locator(".suggested").count()
+        page.evaluate("window.sample=fixture; render()")
         # Inject fictional records through the same render path as the demo.
         page.evaluate("""() => {
           const d=sample('normal')
