@@ -1,5 +1,7 @@
 # DayPilot · Codex evidence pack
 
+[Launch the interactive demo](https://teshvvv.github.io/daily-brief-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
+
 Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0)
 
 ## Problem and decisions

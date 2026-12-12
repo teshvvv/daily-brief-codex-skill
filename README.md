@@ -1,5 +1,7 @@
 # DayPilot · Daily Brief
 
+[Launch the interactive demo](https://teshvvv.github.io/daily-brief-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
+
 Turn yesterday’s email and calendar activity into a short plan for today. Ask for a full briefing or a quick update before your next meeting. Times use India Standard Time (Asia/Kolkata), even while travelling.
 
 ## Try the offline demo in one minute
