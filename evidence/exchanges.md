@@ -48,6 +48,7 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 40 | Resume the open backlog | [DP-010](prompt-log.md#dp-010) reviewed privacy boundaries and required explicit calendar coverage for suggestions. [DP-011](prompt-log.md#dp-011) measured fictional commitment extraction. | GitHub, Node, Chromium |
 | 41 | Proceed with priority explanations | [DP-012](prompt-log.md#dp-012) added ranking reasons and a fictional morning update covering a payment, reply and reschedule. | Node, Chromium, GitHub |
 | 42 | Proceed with the question demo | [DP-013](prompt-log.md#dp-013) separated model examples from tested rule-based answers. | Codex, Node, Chromium |
+| 43 | Address issue 4 | [DP-014](prompt-log.md#dp-014) applied the skill to synthetic messages and verified the review disposition and unattended CI status. Personal delivery pending. | Codex, GitHub, scheduler metadata |
 
 ## DP-003 · exchange 32
 

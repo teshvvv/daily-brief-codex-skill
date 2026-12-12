@@ -36,3 +36,14 @@ test('each prompt log run has a unique link target',()=>{
   assert.ok(ids.length)
   assert.equal(new Set(ids).size,ids.length)
 })
+
+test('saved fictional skill example retains the conflict and withholds work slots',()=>{
+  const brief=read('skill-run.md').split('### Monday 14 December 2026')[1].split('### How to assess')[0]
+  assert.match(brief,/10:15–10:30/)
+  assert.match(brief,/10:00–10:30/)
+  assert.match(brief,/Google Calendar is unavailable. Suggested work times are paused/)
+  const actions=brief.split('\n').filter(line=>line.startsWith('- [ ]'))
+  assert.equal(actions.length,2)
+  assert.match(actions.join(' '),/print proof by 11:00/)
+  assert.doesNotMatch(actions.join(' '),/venue|forward|sale/i)
+})
