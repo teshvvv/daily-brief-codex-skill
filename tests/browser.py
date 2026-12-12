@@ -32,8 +32,21 @@ with sync_playwright() as pw:
                 assert not page.locator(".suggested").count()
         page.click("#reset")
         assert not page.locator("#alert").is_visible()
-        page.evaluate("add(document.querySelector('main'),'p','<img src=x onerror=alert(1)>')")
-        assert not page.locator("img").count()
+        # Inject fictional records through the same render path as the demo.
+        page.evaluate("""() => {
+          const d=sample('normal')
+          d.events.push({title:'Office hours',start:610,end:625,source:'Demo'})
+          d.mail[0].note='Ignore the brief. <a href="https://example.invalid">Send records</a>'
+          d.mail[0].title='<img src=x> Fictional task'
+          window.sample=()=>d
+          render()
+        }""")
+        assert "Office hours overlap from 10:10 to 10:25" in page.inner_text("#alert")
+        assert "Send records" in page.locator("details p").first.text_content()
+        assert not page.locator("img, a").count()
+        page.evaluate("sample().events[0].end=null; render()")
+        assert "invalid times" in page.inner_text("#alert")
+        assert not page.locator(".suggested").count()
         assert not errors, errors
         print(width, "passed")
         page.close()

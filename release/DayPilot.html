@@ -21,29 +21,42 @@
 </main>
 <script>
 function plan({events, mail, missing = [], now = 540, done = []}) {
+  if (!Number.isInteger(now) || now < 0 || now >= 1440) throw new RangeError('Invalid local minute')
+  let invalidEvents = 0
   const copies = new Map()
   for (const e of events) {
     if (e.cancelled || e.declined || missing.includes(e.source)) continue
-    const key = JSON.stringify([e.uid, e.start])
+    if (!Number.isInteger(e.start) || !Number.isInteger(e.end) ||
+        e.start < 0 || e.end > 1440 || e.start >= e.end) {
+      invalidEvents++
+      continue
+    }
+    // Only a shared, nonempty event identifier can establish a duplicate.
+    const key = typeof e.uid === 'string' && e.uid.trim()
+      ? JSON.stringify([e.uid, e.start]) : Symbol()
     const old = copies.get(key)
     if (old) {
       old.end = Math.max(old.end, e.end)
       old.sources.push(e.source)
-    } else copies.set(key, {...e, sources:[e.source]})
+    } else copies.set(key, {...e, suggested:false, sources:[e.source]})
   }
   const meetings = [...copies.values()].sort((a,b)=>a.start-b.start)
   const overlaps = (a,b)=>a.start<b.end && b.start<a.end
   for (const m of meetings) m.conflict = meetings.some(n=>m!==n && overlaps(m,n))
   const latest = new Map()
   for (const m of mail) {
-    if (m.at > now || m.at < -1440 || m.draft || m.promo) continue
+    if (!Number.isInteger(m.at) || m.at > now || m.at < -1440 || m.draft || m.promo) continue
     if (!latest.has(m.thread) || m.at >= latest.get(m.thread).at) latest.set(m.thread,m)
   }
   const tasks = [...latest.values()].filter(m=>!m.closed && !done.includes(m.thread))
     .sort((a,b)=>a.priority-b.priority || a.due-b.due).slice(0,3).map(t=>({...t}))
   const timeline = [...meetings]
   for (const t of tasks) {
-    if (missing.length) { tSlot(null,'Calendar incomplete'); continue }
+    if (missing.length || invalidEvents) { tSlot(null,'Calendar incomplete'); continue }
+    if (!Number.isInteger(t.minutes) || t.minutes <= 0 || !Number.isInteger(t.due)) {
+      tSlot(null,'Check duration or deadline')
+      continue
+    }
     let start = Math.max(540,now)
     for (const item of timeline) {
       if (start+t.minutes <= item.start) break
@@ -59,7 +72,7 @@ function plan({events, mail, missing = [], now = 540, done = []}) {
       Object.assign(t,{slot,reason})
     }
   }
-  return {tasks,timeline,meetings,merged:meetings.reduce((n,m)=>n+m.sources.length-1,0)}
+  return {tasks,timeline,meetings,invalidEvents,merged:meetings.reduce((n,m)=>n+m.sources.length-1,0)}
 }
 if (typeof module !== 'undefined') module.exports = plan
 
@@ -88,7 +101,7 @@ if (typeof module !== 'undefined') module.exports = sample
 </script>
 <script>
 const byId=id=>document.getElementById(id)
-const time=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
+const time=n=>!Number.isInteger(n)?'unknown':[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
 function add(parent,tag,text,style=''){
   const el=document.createElement(tag)
   el.textContent=text
@@ -99,9 +112,19 @@ function add(parent,tag,text,style=''){
 let done=[]
 function render(){
   const data=sample(byId('mode').value)
-  const {tasks,timeline,meetings,merged}=plan({...data,done})
-  const conflict=meetings.some(m=>m.conflict)
-  const warning=data.missing.length?'Google Calendar is unavailable. Suggested times are paused until coverage returns.':conflict?'Design review and Client check-in overlap from 10:30 to 11:00. Ask to move one meeting.':''
+  const {tasks,timeline,meetings,merged,invalidEvents}=plan({...data,done})
+  const warnings=[]
+  if(data.missing.length) warnings.push(data.missing.join(', ')+' unavailable.')
+  if(invalidEvents) warnings.push('Calendar entries with invalid times were omitted.')
+  if(data.missing.length || invalidEvents) warnings.push('Suggested times are paused until coverage returns.')
+  const i=meetings.findIndex(m=>m.conflict)
+  if(i>=0){
+    // Meetings are sorted. The first conflicting pair must be adjacent.
+    const a=meetings[i], b=meetings[i+1]
+    warnings.push(a.title+' and '+b.title+' overlap from '+time(b.start)+' to '+
+      time(Math.min(a.end,b.end))+'. Ask to move one meeting.')
+  }
+  const warning=warnings.join(' ')
   byId('alert').hidden=!warning
   byId('alert').textContent=warning
   byId('headline').textContent=tasks[0]?.title || 'All priorities complete'
