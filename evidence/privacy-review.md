@@ -17,3 +17,5 @@ Reviewed the synthetic planner, renderer, build, workflow and private skill inst
 - The [builder](../build.js) reads a fixed list of scripts. CI uses read-only repository permissions and compares the offline artifact with the tracked release. The public artifact contains the fixture and must never contain a personal briefing.
 
 [Run record](prompt-log.md#dp-010) · [Issue and linked pull request](https://github.com/teshvvv/daily-brief-codex-skill/issues/5). [Codex review](https://github.com/teshvvv/daily-brief-codex-skill/pull/20#issuecomment-7653833812) requested for 563361b. See the linked record for current status.
+
+[Codex finding](https://github.com/teshvvv/daily-brief-codex-skill/pull/20#discussion_r4899044430) · P3 duplicate run ID. Corrected in 203c9c6 and covered by a uniqueness check in the evidence suite.
