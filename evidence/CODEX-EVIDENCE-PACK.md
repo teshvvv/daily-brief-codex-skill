@@ -1,6 +1,6 @@
 # DayPilot · Codex evidence pack
 
-[Launch the interactive demo](https://teshvvv.github.io/daily-brief-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
+[Launch the interactive demo](https://teshvvv.github.io/daily-brief-codex-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
 
 Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v1.0.0)
 
@@ -8,7 +8,7 @@ Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/dail
 
 [Migration audit](migration.md) · [Conversation register](exchanges.md) · [Git compatibility study](checkout.md) · [SHA mapping](commit-map.csv)
 
-Use this repository for current work. The hosted v1 demo and historical CI records remain at their original URLs. The downloadable release and active backlog are here.
+Use this repository for current work. The live demo runs from this repository. Historical CI records retain their original URLs. The downloadable release and active backlog are here.
 
 ## Development records
 
