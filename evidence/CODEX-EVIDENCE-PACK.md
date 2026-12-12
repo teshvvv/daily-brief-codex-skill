@@ -1,0 +1,41 @@
+# DayPilot · Codex evidence pack
+
+Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0)
+
+## Problem and decisions
+
+A morning scan across multiple inboxes can turn one invitation into several apparent commitments. An unavailable calendar can look like free time. DayPilot asks what needs a reply and when there is enough verified time to do it. The builder chose an on-demand skill, separate scheduling and public distribution. All examples and results here use fictional data or public build artifacts.
+
+## Eight stages
+
+| Stage | Codex contribution | Evidence |
+| --- | --- | --- |
+| Understand | Translated the user's frustration with fragmented inboxes into two specific risks, duplicate commitments and false availability. | [Acceptance criteria](../docs/design.md) |
+| Plan | Separated live interpretation from a deterministic simulation. Kept private data outside the demo. | [Agent instructions](../AGENTS.md) and [architecture](../docs/design.md) |
+| Build | Wrote a portable skill, structured fixtures, a planner and a browser UI. | [Skill](../SKILL.md), [planner](../planner.js), [inputs](../sample.js), [UI](../ui.js) |
+| Test | Ran Node boundary tests and offline Chromium interaction checks. | [Planner tests](../tests/planner.test.js), [browser checks](../tests/browser.py) |
+| Review | Inspected rendered screens, corrected crowded event labels and changed a test that waited for a removed checkbox to verify replanning instead. | [Desktop](../docs/demo-1280.png), [phone](../docs/demo-390.png), [history](https://github.com/teshvvv/daily-brief-skill/commits/main/) |
+| Document | Wrote installation instructions, assumptions and a judge walkthrough. | [README](../README.md) |
+| Ship | Bundled the UI and planner into a single HTML file. | [Build script](../build.js) and release above |
+| Automate | Configured GitHub Actions to test and build on pushes and pull requests. Scheduling the live skill is separate. | [Workflow](../.github/workflows/check.yml), [failed checkout](https://github.com/teshvvv/daily-brief-skill/actions/runs/48950005691), [successful retry](https://github.com/teshvvv/daily-brief-skill/actions/runs/48950112933) |
+
+## Model and effort record
+
+| Work | Model record | Reasoning effort | Capability choice |
+| --- | --- | --- | --- |
+| Original brief and skill | Codex, exact model unverified | Unknown | Use language understanding and authorized connectors to interpret unstructured requests |
+| Planning, implementation, review and documentation for the demo | Codex based on GPT-6, exact variant unavailable | Unknown | Turn risks into rules, compare the rendered result with expected behavior and investigate failures |
+| Verification and automation | Same implementation session | Unknown | Delegate repetitive checks to deterministic Node, Chromium and CI tools. The offline demo needs no model calls. |
+
+Earlier stages are retrospective. The session did not expose a verifiable effort setting. No manual model switch, effort comparison or independent code review is claimed.
+
+## Reproduction notes
+
+- All 11 planner checks passed locally. The no-overlap test covers 97 start times for each of three scenarios. Other cases cover date boundaries, drafts, resolved threads, deadlines and cancellations.
+- Browser checks passed at 1280 and 390 CSS pixels. Chromium blocked direct file navigation in the development environment. The test loaded the bundled HTML into an offline page. Physical mobile devices were not tested.
+- The first workflow checkout could not resolve the 64-character revision. The corrected workflow initializes Git with the matching hash format and verifies the checked-out revision. The retry ran tests, built the HTML and uploaded the artifact.
+- The demo does not evaluate live extraction accuracy or unattended delivery.
+
+## One-minute walkthrough
+
+Open DayPilot.html. Inspect the sources for the 10 AM meeting and complete the proofs. The venue task moves from 11 AM to 9 AM. Change to overlapping meetings and check the 10:30–11 AM warning. Switch to Google Calendar offline and confirm no suggested slots remain.

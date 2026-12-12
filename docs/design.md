@@ -1,6 +1,6 @@
 # From overlapping inboxes to a credible day plan
 
-A single training invite appeared three times across two calendar services during a private trial. Counting all three overstated the workload. Equally problematic, treating a disconnected calendar as empty could create false free time.
+In the fictional example, a design review appears on two calendars. Counting both copies overstates workload. Treating a disconnected calendar as empty could create false free time.
 
 ## Acceptance criteria
 

@@ -1,6 +1,33 @@
-# Daily Brief
+# DayPilot · Daily Brief
 
 Turn yesterday’s email and calendar activity into a short plan for today. Ask for a full briefing or a quick update before your next meeting. Times use India Standard Time (Asia/Kolkata), even while travelling.
+
+## Try the offline demo in one minute
+
+Download **DayPilot.html** from the [runnable release](https://github.com/teshvvv/daily-brief-skill/releases/tag/v1.0.0). Open the downloaded file in a desktop browser. No sign-in, installation or network access is needed. If your browser blocks local files, serve the downloaded file from its folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/DayPilot.html.
+
+1. Expand **Why this matters**. Compare the 10 AM meeting with its two sources. Check off the proofs and watch the venue task move to 9 AM.
+2. Select **Overlapping meetings**. Both appointments stay visible and a warning identifies the half hour at risk.
+3. Select **Google Calendar offline**. The planner keeps known meetings and withdraws all proposed times. Reset to replay.
+
+![DayPilot with fictional mail and a consolidated timeline](docs/demo-1280.png)
+
+[Phone view](docs/demo-390.png) · [Architecture](docs/design.md) · [Codex evidence pack](evidence/CODEX-EVIDENCE-PACK.md) · [CI runs](https://github.com/teshvvv/daily-brief-skill/actions)
+
+The demo uses a fictional Monday and pre-classified records. It demonstrates the planning rules locally. The separate skill below performs the live, model-driven briefing through the assistant's connectors.
+
+## Reproduce the build
+
+Use Node.js 22 or later from the project root. No npm install is needed.
+
+```sh
+node tests/planner.test.js
+node build.js
+```
+
+Open `dist/DayPilot.html`. For optional browser checks, install Python Playwright with `python3 -m pip install playwright`, run `python3 -m playwright install chromium`, then `python3 tests/browser.py`. This refreshes the two screenshots. GitHub Actions runs the planner tests and builds the HTML on pushes and pull requests.
+
+## Live skill
 
 [SKILL.md](SKILL.md) contains the complete skill. A compatible AI assistant reads these instructions and uses its own authorized mail and calendar tools. No scripts, API keys, background services or package installs are required.
 
@@ -40,7 +67,7 @@ Open the original briefing conversation in the same account and workspace and as
 
 ## Scheduling and privacy
 
-The existing 7 AM IST ChatGPT task runs separately. Updating this repository does not change that task. For a new setup, use a scheduler with connector access, supply the skill instructions and select daily at 7 AM in Asia/Kolkata. Check for existing tasks first to avoid duplicates.
+Any scheduled ChatGPT task runs separately. Updating this repository does not change that task. For a new setup, use a scheduler with connector access, supply the skill instructions and select daily at 7 AM in Asia/Kolkata. Check for existing tasks first to avoid duplicates.
 
 The skill requests read-only operations. Actual permissions are controlled by the assistant and providers. Choose read-only scopes where available. Keep generated briefs, tokens, email exports and personal data out of Git. Verify important financial and security alerts directly with the provider.
 
