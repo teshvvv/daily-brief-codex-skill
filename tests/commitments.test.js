@@ -52,3 +52,23 @@ test('frozen effort inputs match the original fixture bytes',()=>{
     assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),expected)
   }
 })
+
+test('Astra protocol uses the frozen input and three balanced rounds',()=>{
+  const read=name=>require('node:fs').readFileSync(require.resolve('./fixtures/'+name),'utf8')
+  assert.equal(read('ask.txt'),read('prompt.txt')+read('inbox.json'))
+  const compare=require('./compare-effort')
+  const runs='Light High Ultra High Ultra Light Ultra Light High'.split(' ').map((effort,i)=>({
+    effort,model:'GPT-6.3 Astra',ms:i+1,response:JSON.stringify(labels)}))
+  runs[0].response='invalid'
+  runs[1].response=JSON.stringify([...labels,labels[0]])
+  const {groups}=compare(runs)
+  assert.deepEqual(groups.map(g=>g.medianMs),[6,4,5])
+  assert.deepEqual(groups.map(g=>g.hits),[10,15,15])
+  assert.equal(groups[0].recall,10/15)
+  assert.equal(groups[1].precision,15/16)
+  assert.equal(groups[2].medianTokens,null)
+  assert.throws(()=>compare(runs.slice(0,6)))
+  assert.throws(()=>compare(runs.map(r=>({...r,model:'different'}))))
+  runs[0].effort='Medium'
+  assert.throws(()=>compare(runs))
+})
