@@ -1,0 +1,6 @@
+.env*
+*.pem
+credentials*.json
+token*.json
+briefs/
+.DS_Store
