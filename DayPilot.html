@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DayPilot · Daily brief</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#193932;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid #cbd6ce}strong{font-size:21px;letter-spacing:-.6px}small,summary,time{font-size:13px;color:#46645c}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #607a72;border-radius:10px;padding:9px 13px;background:white}select{max-width:100%}button:hover,select:hover{background:#e1eee7}
+.hero{margin:24px 0;background:#123f37;color:white;padding:32px;border-radius:20px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:190px;height:190px;border-radius:50%;background:#f9be67;top:48%;right:8%;box-shadow:0 0 0 26px #ffffff12,0 0 0 52px #ffffff0d,0 0 0 80px #ffffff09}
+.hero div{position:relative;z-index:1;width:65%}h1{font:normal clamp(34px,5vw,54px)/1.06 Georgia,serif;margin:12px 0;letter-spacing:-1.6px}.hero p{margin:0;color:#d9eee4}.hero b,.label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.hero b{color:#ffce88}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}section{background:white;border:1px solid #dae1da;border-radius:18px;padding:22px}h2{margin:0;font-size:21px;letter-spacing:-.6px}article{border-top:1px solid #e1e7e1;padding:16px 0}article:last-child{padding-bottom:0}section .row{padding-bottom:15px}summary{cursor:pointer;margin-top:7px;text-decoration:underline;text-underline-offset:3px}label{cursor:pointer}input{accent-color:#196457;width:19px;height:19px;vertical-align:middle;margin:0 10px 3px 0}article small,.event small{display:block;margin-top:4px}details p{font-size:14px;margin:8px 0}time{font-variant-numeric:tabular-nums}.event{display:grid;grid-template-columns:110px 1fr;align-items:start;border-left:4px solid #17584c;padding:7px 10px;margin:10px 0;background:#f5f8f6;border-radius:5px;font-size:15px}.suggested{background:#fff7e7;border-color:#db9a36}.warn{background:#ffe7de;color:#8c2e16;border-color:#bb4324}aside{padding:14px;border-radius:10px;margin-bottom:18px}footer{margin:20px 0;font-size:14px}nav{margin:18px 0}button{font-size:14px}#count{color:#487366}
+main{overflow-wrap:anywhere}
+section,nav label,.event>div{min-width:0}
+article label{display:block}
+:focus-visible{outline:3px solid #005997;outline-offset:3px}
+summary{min-height:24px}
+@media(max-width:900px){.hero:after{display:none}.hero div{width:100%}}
+@media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:14px}.hero div{width:100%}.hero:after{display:none}.hero,section{padding:18px}.event{grid-template-columns:1fr}nav{gap:8px}}
+#ask{margin-top:22px}
+#ask button[aria-pressed="true"]{background:#d6eee4;color:#123f37;border-color:#123f37}
+#ask button:focus-visible{outline-offset:4px}
+#ask .questions{display:flex;flex-wrap:wrap;gap:10px}
+#answer{margin:16px 0 0;padding:12px 16px;background:#f5f8f6;border-left:4px solid #17584c}
+</style>
+<main>
+<header><strong><span aria-hidden="true">◒</span> &nbsp;DayPilot</strong><small>Offline demo · Fictional data</small></header>
+<nav aria-label="Demo controls"><label>Scenario &nbsp;<select id="mode"><option value="normal">Regular day</option><option value="collision">Overlapping meetings</option><option value="offline">Google Calendar offline</option><option value="updates">Morning updates</option></select></label><button id="reset">Reset demo</button></nav>
+<div class="hero"><div><b>Monday · 14 Dec 2026 · 09:00 IST</b><h1 id="headline"></h1><p id="lead"></p></div></div>
+<div aria-live="polite" aria-atomic="true"><aside class="warn" id="alert" hidden></aside></div>
+<div class="grid">
+<section aria-labelledby="priorities"><div class="row"><h2 id="priorities">Top priorities</h2><small id="count" role="status" aria-atomic="true"></small></div><div id="tasks"></div></section>
+<section aria-labelledby="schedule"><div class="row"><h2 id="schedule">Today’s plan</h2><small>India time</small></div><div id="timeline"></div></section>
+</div>
+<section id="ask" aria-labelledby="ask-title">
+<div class="row"><h2 id="ask-title">Ask about this day</h2><small>Rule-based simulation · Fictional sources · IST</small></div>
+<div class="questions">
+<button data-question="first">What should I do first?</button>
+<button data-question="meeting">What’s my next meeting?</button>
+<button data-question="fit">When can I fit the top task?</button>
+</div>
+<p id="answer" aria-live="polite"></p>
+</section>
+<footer><span id="recap"><b>Since yesterday</b> · Two requests carried over. The travel thread closed at 08:20. One promotion filtered.</span><p id="coverage"></p><small>Check off a task to replan locally. No messages or calendar entries change. Refreshing clears progress.</small></footer>
+</main>
+<script>
+// Calendar timestamps must identify an instant. Never fall back to the device zone.
+function instant(value) {
+  if (typeof value !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.test(value)) return NaN
+  const date=value.slice(0,10)
+  const midnight=Date.parse(date+'T00:00Z')
+  if (!Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0,10)!==date) return NaN
+  return Date.parse(value)
+}
+
+function interval(event, midnight) {
+  let {start,end}=event
+  let occurrenceMs
+  if (typeof start==='string' || typeof end==='string') {
+    const from=instant(start), to=instant(end)
+    if (!Number.isFinite(midnight) || !(from<to)) return null
+    // Preserve occurrence identity before clipping to visible planning minutes.
+    occurrenceMs=from-midnight
+    start=Math.floor(occurrenceMs/60000)
+    end=Math.ceil((to-midnight)/60000)
+    if (end<=0 || start>=1440) return {outside:true}
+    start=Math.max(0,start)
+    end=Math.min(1440,end)
+  }
+  if (!Number.isInteger(start) || !Number.isInteger(end) ||
+      start<0 || end>1440 || start>=end) return null
+  return {start,end,occurrenceMs:occurrenceMs ?? start*60000}
+}
+
+function plan({events, mail, day, calendarComplete=false, missing=[], now=540, done=[]}) {
+  if (!Number.isInteger(now) || now < 0 || now >= 1440) throw new RangeError('Invalid local minute')
+  const midnight=instant(day+'T00:00+05:30')
+  let invalidEvents=Array.isArray(events)?0:1
+  const incomplete=calendarComplete!==true || !Array.isArray(missing) || missing.length>0
+  const copies=new Map()
+  for (const e of Array.isArray(events)?events:[]) {
+    if (e?.cancelled===true || e?.declined===true ||
+        (Array.isArray(missing) && missing.includes(e?.source))) continue
+    const span=e && interval(e,midnight)
+    if (!span) { invalidEvents++; continue }
+    if (span.outside) continue
+    const {start,end}=span
+    const key=typeof e.uid==='string' && e.uid.trim()
+      ? JSON.stringify([e.uid,span.occurrenceMs]) : Symbol()
+    const old=copies.get(key)
+    if (old) {
+      old.end=Math.max(old.end,end)
+      old.sources.push(e.source)
+    } else copies.set(key,{start,end,title:e.title,suggested:false,sources:[e.source]})
+  }
+  const calendarIncomplete=incomplete || invalidEvents>0
+  const meetings = [...copies.values()].sort((a,b)=>a.start-b.start)
+  const overlaps = (a,b)=>a.start<b.end && b.start<a.end
+  for (const m of meetings) m.conflict = meetings.some(n=>m!==n && overlaps(m,n))
+  const latest=new Map()
+  let invalidMail=Array.isArray(mail)?0:1
+  for (const m of Array.isArray(mail)?mail:[]) {
+    if (m?.draft || m?.promo) continue
+    if (!Number.isInteger(m?.at) ||
+        !(Number.isSafeInteger(m.thread) || (typeof m.thread==='string' && m.thread.trim()))) {
+      invalidMail++
+      continue
+    }
+    if (m.at>now || m.at< -1440) continue
+    const previous=latest.get(m.thread)
+    if (!previous || m.at>previous.at || (m.at===previous.at && m.closed===true))
+      latest.set(m.thread,m)
+  }
+  // Copy only display fields. Never pass raw messages or calendar metadata to the UI.
+  const tasks=[...latest.values()].filter(m=>!m.closed && !done.includes(m.thread))
+    .sort((a,b)=>a.priority-b.priority || a.due-b.due).slice(0,3)
+    .map(({thread,title,source,note,minutes,due,priority})=>({
+      thread,title,source,note,minutes,due,
+      rationale:priority===1 ? 'Urgent work comes first. Earlier deadlines break ties.'
+        : 'Standard priority. Earlier deadlines come first within this group.'
+    }))
+  const timeline = [...meetings]
+  for (const t of tasks) {
+    if (calendarIncomplete) { tSlot(null,'Calendar incomplete'); continue }
+    if (!Number.isInteger(t.minutes) || t.minutes <= 0 || !Number.isInteger(t.due)) {
+      tSlot(null,'Check duration or deadline')
+      continue
+    }
+    let start = Math.max(540,now)
+    for (const item of timeline) {
+      if (start+t.minutes <= item.start) break
+      start = Math.max(start,item.end)
+    }
+    if (start+t.minutes > Math.min(1020,t.due)) tSlot(null,'No gap before deadline')
+    else {
+      tSlot(start,'Suggested')
+      timeline.push({start,end:start+t.minutes,title:t.title,suggested:true})
+      timeline.sort((a,b)=>a.start-b.start)
+    }
+    function tSlot(slot,reason) {
+      Object.assign(t,{slot,reason})
+    }
+  }
+  return {tasks,timeline,meetings,invalidEvents,invalidMail,calendarIncomplete,merged:meetings.reduce((n,m)=>n+m.sources.length-1,0)}
+}
+if (typeof module !== 'undefined') module.exports = plan
+
+</script>
+<script>
+function sample(mode) {
+  const outlook='Outlook', google='Google Calendar'
+  if(mode==='updates'){
+    // Both providers have refreshed the same occurrence in this snapshot.
+    const data=sample('normal')
+    for(const event of data.events){
+      if(event.uid==='review') Object.assign(event,{start:555,end:615})
+    }
+    data.mail.push(
+      {thread:'invoice',source:'Gmail',at:515,closed:true,status:'settled'},
+      {thread:'venue',source:'Outlook',at:520,closed:true,status:'replied'},
+      {...data.mail.find(m=>m.thread==='proof'),at:525,due:555,
+        note:'The review moved from 10:00 to 09:15. Only 15 minutes remain for 30 minutes of work. Ask Mira to agree on a later delivery.'}
+    )
+    data.recap='Printer payment confirmed at 08:35. Venue reply sent at 08:40. Design review moved to 09:15.'
+    return data
+  }
+  const review={uid:'review',title:'Design review',start:600,end:660}
+  const events=[
+    {...review,source:outlook},{...review,start:'2026-12-14T04:30Z',end:'2026-12-14T05:30Z',source:google},
+    {uid:'lunch',title:'Lunch with Jo',start:780,end:840,source:google},
+    {uid:'retro',title:'Team retrospective',start:930,end:975,source:outlook}
+  ]
+  if(mode==='collision') events.push({uid:'client',title:'Client check-in',start:630,end:690,source:google})
+  return {calendarComplete:mode!=='offline',day:'2026-12-14',events,missing:mode==='offline'?[google]:[],mail:[
+    {thread:'proof',source:'Gmail',at:-420,title:'Send the revised proofs',priority:1,due:600,minutes:30,note:'Mira requested the final proofs yesterday at 17:00. The team needs them for the design review.'},
+    {thread:'venue',source:'Outlook',at:490,title:'Confirm the workshop venue',priority:2,due:750,minutes:45,note:'The venue is holding the room until 12:30. Confirm capacity and reply to the coordinator.'},
+    {thread:'invoice',source:'Gmail',at:-510,title:'Check the printer invoice',priority:2,due:1020,minutes:20,note:'The invoice is unpaid. Compare the print quantity with the approved quote before close of business.'},
+    {thread:'travel',source:'Outlook',at:-540,title:'Book train tickets',priority:1,due:570,minutes:20},
+    {thread:'travel',source:'Outlook',at:500,closed:true},
+    {thread:'sale',promo:true,at:510,title:'Sale ends soon'}
+  ]}
+}
+if (typeof module !== 'undefined') module.exports = sample
+
+</script>
+<script>
+const byId=id=>document.getElementById(id)
+const time=n=>!Number.isInteger(n)?'unknown':[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
+function add(parent,tag,text,style=''){
+  const el=document.createElement(tag)
+  el.textContent=text
+  el.className=style
+  parent.append(el)
+  return el
+}
+const normalRecap=byId('recap').cloneNode(true)
+let done=[]
+const questions=document.querySelectorAll('#ask button')
+let question='first', currentPlan
+function showAnswer({tasks,meetings,invalidMail,calendarIncomplete}){
+  for(const button of questions) button.setAttribute('aria-pressed',String(button.dataset.question===question))
+  const task=tasks[0]
+  const meeting=meetings.find(m=>m.end>540)
+  let answer
+  if(question==='meeting'){
+    answer=meeting ? meeting.title+' · '+time(meeting.start)+'–'+time(meeting.end)+' · '+meeting.sources.join(' + ')+
+      (meeting.conflict ? '. Overlaps another meeting.' : '') : 'No remaining meetings in the available records.'
+  } else if(!task){
+    answer=invalidMail ? 'Check mail coverage before choosing a task.' : 'All listed tasks are complete.'
+  } else if(question==='first'){
+    answer=task.title+' · Due '+time(task.due)+' · '+task.source+'. '+task.note
+  } else {
+    const slot=task.slot===null ? task.reason : 'Suggested '+time(task.slot)+'–'+time(task.slot+task.minutes)
+    answer=slot+'. '+task.title+' needs '+task.minutes+' minutes by '+time(task.due)+' ('+task.source+').'
+    if(!calendarIncomplete) answer+=' Checked Outlook and Google calendars.'
+  }
+  if(calendarIncomplete) answer+=' Calendar coverage is partial. Suggested times are paused.'
+  if(invalidMail && task) answer+=' Mail coverage is partial.'
+  byId('answer').textContent=answer
+}
+for(const button of questions) button.onclick=()=>{question=button.dataset.question;showAnswer(currentPlan)}
+function render(){
+  const data=sample(byId('mode').value)
+  const {tasks,timeline,meetings,merged,invalidEvents,invalidMail,calendarIncomplete}=plan({...data,done:done.map(item=>item.thread)})
+  currentPlan={tasks,meetings,invalidMail,calendarIncomplete}
+  showAnswer(currentPlan)
+  if(data.recap) byId('recap').textContent=data.recap
+  else byId('recap').replaceWith(normalRecap.cloneNode(true))
+  byId('recap').hidden=Boolean(invalidMail)
+  const warnings=[]
+  if(Array.isArray(data.missing) && data.missing.length) warnings.push(data.missing.join(', ')+' unavailable.')
+  if(invalidEvents) warnings.push('Calendar entries with invalid times were omitted.')
+  if(invalidMail) warnings.push('Mail is incomplete. Some tasks may be missing.')
+  if(calendarIncomplete) warnings.push('Suggested times are paused until coverage returns.')
+  const i=meetings.findIndex(m=>m.conflict)
+  if(i>=0){
+    // Meetings are sorted. The first conflicting pair must be adjacent.
+    const a=meetings[i], b=meetings[i+1]
+    warnings.push(a.title+' and '+b.title+' overlap from '+time(b.start)+' to '+
+      time(Math.min(a.end,b.end))+'. Ask to move one meeting.')
+  }
+  const warning=warnings.join(' ')
+  byId('alert').hidden=!warning
+  byId('alert').textContent=warning
+  byId('headline').textContent=tasks[0]?.title || (invalidMail?'Check mail coverage':'All priorities complete')
+  byId('lead').textContent=tasks.length?'Top priority due at '+time(tasks[0].due)+'. '+tasks[0].note:'Review your remaining appointments below.'
+  byId('count').textContent=done.length+' of '+(done.length+tasks.length)+' complete'
+  byId('tasks').replaceChildren()
+  for(const [index,t] of tasks.entries()){
+    const card=add(byId('tasks'),'article','')
+    const label=add(card,'label','')
+    const check=add(label,'input','')
+    check.type='checkbox'
+    check.onchange=()=>{
+      done.push({thread:t.thread,title:t.title})
+      render()
+      const remaining=byId('tasks').querySelectorAll('input')
+      const next=remaining[index] || remaining[remaining.length-1] || byId('reset')
+      next.focus()
+    }
+    add(label,'b',t.title)
+    const timing=add(card,'small','Due '+time(t.due)+' · '+t.minutes+' min · '+(t.slot===null?t.reason:'Suggested '+time(t.slot)))
+    timing.id='timing-'+index
+    check.setAttribute('aria-describedby',timing.id)
+    const detail=add(card,'details','')
+    const summary=add(detail,'summary','Why this matters · '+t.source)
+    summary.setAttribute('aria-label',summary.textContent+' · '+t.title)
+    add(detail,'p',t.note)
+    add(detail,'small',t.rationale)
+  }
+  if(done.length) add(byId('tasks'),'p','Completed · '+done.map(item=>item.title).join(', '))
+  byId('timeline').replaceChildren()
+  for(const t of timeline){
+    const row=add(byId('timeline'),'div','','event '+(t.conflict?'warn':t.suggested?'suggested':''))
+    add(row,'time',time(t.start)+'–'+time(t.end))
+    const body=add(row,'div',t.title)
+    add(body,'small',t.suggested?'Suggested work':(t.conflict?'Conflict':'Scheduled')+' · '+t.sources.join(' + '))
+  }
+  byId('coverage').textContent=(invalidMail?'Partial mail':'Gmail and Outlook mail')+' · '+(calendarIncomplete?'Partial calendar coverage':'Outlook and Google calendars')+' · '+merged+(merged===1?' duplicate event merged':' duplicate events merged')
+}
+byId('mode').onchange=()=>{done=[];render()}
+byId('reset').onclick=()=>{byId('mode').value='normal'; question='first'; done=[]; render()}
+render()
+
+</script>
+</html>
