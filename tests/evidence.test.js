@@ -47,3 +47,18 @@ test('saved fictional skill example retains the conflict and withholds work slot
   assert.match(actions.join(' '),/print proof by 11:00/)
   assert.doesNotMatch(actions.join(' '),/venue|forward|sale/i)
 })
+
+test('preserve the original checkpoint alongside the sanitized later observation',()=>{
+  const hash=require('node:crypto').createHash('sha256').update(read('skill-run.md')).digest('hex')
+  assert.equal(hash,'674019dcafe1004417d492539b9b785f8b04faf485c5bbce300834f41089d889')
+  const pack=read('CODEX-EVIDENCE-PACK.md')
+  const name='scheduled-run-2026-12-13.md'
+  assert.ok(pack.includes('[DP-014 · 12 Dec 2026](skill-run.md)'))
+  assert.ok(pack.includes('[DP-022 · 13 Dec 2026]('+name+')'))
+  const note=read(name)
+  assert.ok(note.includes('07:00 | 01:30'))
+  assert.ok(note.includes('12:04:38 | 06:34:38'))
+  assert.ok(note.includes('12:06:34 | 06:36:34'))
+  assert.ok(note.includes('did not independently confirm delivery'))
+  assert.doesNotMatch(note,/\S+@\S+|Automation_|https?:\/\/(?!github\.com\/teshvvv\/daily-brief-codex-skill\/issues\/33\))|[₹$]|\d{8,}/i)
+})

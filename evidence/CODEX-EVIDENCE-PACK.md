@@ -2,7 +2,7 @@
 
 [Launch the interactive demo](https://teshvvv.github.io/daily-brief-codex-skill/) · Fictional data, no sign-in required. Try **Overlapping meetings** and **Google Calendar offline**.
 
-Solo project · 12 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.1)
+Solo project · Updated 13 December 2026 · [Repository](https://github.com/teshvvv/daily-brief-codex-skill) · [Runnable release and video](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.2)
 
 [Submission checklist and 100-point rubric audit](submission.md) · [Model usage and limitations](model-usage.md)
 
@@ -14,8 +14,17 @@ Use this repository for current work. The live demo runs from this repository. H
 
 [Nine-run effort comparison and timing charts](astra.md) · [DP-019](prompt-log.md#dp-019) · Included in v2.0.1
 
+## Automation timeline
+
+| Evidence | Observation (IST / UTC) | First Git record (IST / UTC) |
+| --- | --- | --- |
+| [DP-014 · 12 Dec 2026](skill-run.md) | 22:24 / 16:54 · Synthetic walkthrough and schedule inspection. First personal run pending. | [22:25:43 / 16:55:43](https://github.com/teshvvv/daily-brief-codex-skill/commit/3105964) |
+| [DP-022 · 13 Dec 2026](scheduled-run-2026-12-13.md) | 07:00 / 01:30 scheduled. Output observed in chat. Evidence reviewed at 12:04:38 / 06:34:38. | [12:06:34 / 06:36:34](https://github.com/teshvvv/daily-brief-codex-skill/commit/39a710e8202b11d976c6301e7d613288999f69dc) |
+
+The first commit timestamps document when each record entered Git. DP-014's exact file creation time is unavailable. DP-022 was created at 12:06:34 IST (06:36:34 UTC). Neither timestamp confirms notification delivery.
+
 ## Development records
-[2.0.1 changelog](../CHANGELOG.md) · [Walkthrough transcript](../docs/walkthrough.md) · [DP-016](prompt-log.md#dp-016) · [DP-021](prompt-log.md#dp-021)
+[2.0.2 changelog](../CHANGELOG.md) · [Walkthrough transcript](../docs/walkthrough.md) · [DP-016](prompt-log.md#dp-016) · [DP-021](prompt-log.md#dp-021) · [DP-022](prompt-log.md#dp-022)
 
 [Codex review, fictional skill run and verified CI status](skill-run.md) · [DP-014](prompt-log.md#dp-014)
 
@@ -37,7 +46,7 @@ The table covers the project through 2.0. Some historical migration records refe
 
 ## Problem and decisions
 
-A morning scan across multiple inboxes can turn one invitation into several apparent commitments. An unavailable calendar can look like free time. DayPilot asks what needs a reply and when there is enough verified time to do it. The builder chose an on-demand skill, separate scheduling and public distribution. All examples and results here use fictional data or public build artifacts.
+A morning scan across multiple inboxes can turn one invitation into several apparent commitments. An unavailable calendar can look like free time. DayPilot asks what needs a reply and when there is enough verified time to do it. The builder chose an on-demand skill, separate scheduling and public distribution. Public examples use fictional inputs. DP-022 reports aggregate operational observations only.
 
 ## Eight stages
 
@@ -49,8 +58,8 @@ A morning scan across multiple inboxes can turn one invitation into several appa
 | Test | Ran Node boundary tests and offline Chromium interaction checks. | [Planner tests](../tests/planner.test.js), [browser checks](../tests/browser.py) |
 | Review | Codex identified a duplicate run identifier. Corrected the links and added a uniqueness test. | [Finding](https://github.com/teshvvv/daily-brief-codex-skill/pull/20#discussion_r4899044430), [disposition](skill-run.md#review-and-correction), [regression](../tests/evidence.test.js) |
 | Document | Wrote installation instructions, assumptions and a judge walkthrough. | [README](../README.md) |
-| Ship | Published the runnable archive, narrated walkthrough and checksums. | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.1), [changelog](../CHANGELOG.md), [transcript](../docs/walkthrough.md) |
-| Automate | GitHub Actions ran tests, built the offline page and checked release parity on push. | [Workflow](../.github/workflows/check.yml), [public run](https://github.com/teshvvv/daily-brief-codex-skill/actions/runs/48996771641), [scope](skill-run.md#unattended-automation) |
+| Ship | Published the runnable archive, narrated walkthrough and checksums. | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.2), [changelog](../CHANGELOG.md), [transcript](../docs/walkthrough.md) |
+| Automate | GitHub Actions ran tests, built the offline page and checked release parity on push. | [Workflow](../.github/workflows/check.yml), [public run](https://github.com/teshvvv/daily-brief-codex-skill/actions/runs/48996771641), [CI scope](skill-run.md#unattended-automation), [scheduled output](scheduled-run-2026-12-13.md) |
 
 ## Model and effort record
 
@@ -69,7 +78,7 @@ The benchmark settings apply only to these nine runs. Earlier development sessio
 
 ## Reproduction notes
 
-- The 2.0.1 release candidate passed 52 Node tests across planning, build, commitments and evidence. See the [audit](submission.md#verification-record).
+- The 2.0.2 release candidate passed 53 Node tests across planning, build, commitments and evidence. See the [audit](submission.md#verification-record).
 - Browser checks passed at 320, 390, 768 and 1280 CSS pixels. Chromium blocked direct file navigation in the development environment. The test loaded the bundled HTML into an offline page. Physical mobile devices were not tested.
 - The first workflow checkout could not resolve the 64-character revision. The corrected workflow initializes Git with the matching hash format and verifies the checked-out revision. The retry ran tests, built the HTML and uploaded the artifact.
 - The demo does not evaluate live extraction accuracy or unattended delivery.

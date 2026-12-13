@@ -1,6 +1,10 @@
-# DayPilot 2.0.1 · 12 December 2026
+# DayPilot 2.0.2 · 13 December 2026
 
 [Live demo](https://teshvvv.github.io/daily-brief-codex-skill/) · [Narrated walkthrough](release/Walkthrough.mp4) · [Transcript](docs/walkthrough.md)
+
+## 2.0.2 · Scheduled briefing evidence
+
+The [automation timeline](evidence/CODEX-EVIDENCE-PACK.md#automation-timeline) preserves the original pending checkpoint and adds a separate sanitized observation. The participant reviewed and approved the live demo and narrated walkthrough. The application, skill and video are unchanged.
 
 ## 2.0.1 · Evidence update
 
@@ -18,6 +22,6 @@
 
 ## Run or verify
 
-Extract DayPilot-v2.0.1.zip and open release/DayPilot.html. The README includes local server instructions. The MP4 has synthetic English narration. No credentials are needed. The private skill requires separate authorization for Outlook and Google. Yahoo remains outside this release.
+Extract DayPilot-v2.0.2.zip and open release/DayPilot.html. The README includes local server instructions. The MP4 has synthetic English narration. No credentials are needed. The private skill requires separate authorization for Outlook and Google. Yahoo remains outside this release.
 
 Compare the ZIP's SHA-256 digest with the release checksum file. From the extracted project root, run `node --test`, then `node build.js` and `cmp dist/DayPilot.html release/DayPilot.html` with Node 22 and a POSIX shell.

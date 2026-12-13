@@ -69,6 +69,11 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 | 61 | Update the summary | [DP-020](prompt-log.md#dp-020) separated reported trial settings from development and CI. | Python, GitHub |
 | 62 | Check the published table | Confirmed the main branch had newer evidence than v2.0.0. | GitHub and HTTP |
 | 63 | Publish v2.0.1 | [DP-021](prompt-log.md#dp-021) packaged the current evidence alongside the existing demo. | GitHub, Node, Chromium |
+| 64 | Run the scheduled brief | Output observed. Independent delivery status unknown. | Read-only connectors |
+| 65 | Verify readiness | Checked public links, release and schedule status. | HTTP, GitHub, Chromium |
+| 66 | Preserve both observations | Recorded participant review of the demo and walkthrough. | Evidence review |
+| 67 | Clarify timestamps | Distinguished scheduled time and review time. | UTC clock |
+| 68 | Track and publish the evidence | [DP-022](prompt-log.md#dp-022) adds a separate record. | GitHub, Node |
 
 ## DP-003 · exchange 32
 
