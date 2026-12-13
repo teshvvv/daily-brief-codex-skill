@@ -53,6 +53,11 @@ test('preserve the original checkpoint alongside the sanitized later observation
   assert.equal(hash,'674019dcafe1004417d492539b9b785f8b04faf485c5bbce300834f41089d889')
   const pack=read('CODEX-EVIDENCE-PACK.md')
   const name='scheduled-run-2026-12-13.md'
+  const provenance=read("exchanges.md").split("## Exchange provenance")[1]
+  for(let id=64;id<=68;id++){
+    const row=provenance.split("\n").find(line=>line.startsWith("| "+id+" |"))
+    assert.ok(row && row.split("|").length===13,"Missing provenance for "+id)
+  }
   assert.ok(pack.includes('[DP-014 · 12 Dec 2026](skill-run.md)'))
   assert.ok(pack.includes('[DP-022 · 13 Dec 2026]('+name+')'))
   const note=read(name)

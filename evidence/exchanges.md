@@ -1,4 +1,4 @@
-# Conversation register · 12 December 2026
+# Conversation register · 12–13 December 2026
 
 Retrospective public summaries of the available project exchanges, ordered by request. This is not a raw transcript. Short follow-ups are separate rows. Private inputs, mailbox content, system instructions and intermediate tool payloads are omitted. See [GitHub event times](migration.md) and the [model register](model-usage.md) for corroborating records.
 
@@ -80,3 +80,15 @@ For rows 01–31 exact chat timestamps, duration, model variant, effort and toke
 First observed UTC clock sample 09:56:34. Progress checkpoint 09:58:53 UTC. These are observations inside the run. Start, finish and total elapsed time are unknown. Model family GPT-6 per session description. Exact model ID, reasoning effort, input tokens, cached tokens, output tokens, reasoning tokens and total tokens unknown. No numerical usage estimate substituted.
 
 For future sessions, follow the [capture template](run-template.md). An assistant can log available activity during repository work. Capturing every client conversation automatically requires separate export or instrumentation. No background chat recorder is installed.
+
+## Exchange provenance · 13 December 2026
+
+These records extend rows 64–68 above. The clock samples are UTC checkpoints within each exchange. The interval is the difference between those samples. Exact chat boundaries and full elapsed times were unavailable. No chat time was inferred from Git. The family for documentation work comes from the session description. No per-response model ID, effort selector value or usage meter was available.
+
+| ID | UTC start | UTC finish | Observed UTC samples | Sample interval | Full elapsed | Family and source | Exact model ID | Effort and source | Input / cached / output / reasoning / total tokens | Artifact |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 64 | Unknown | Unknown | 01:29:14–01:30:17 | 63 s | Unknown | Unknown, scheduled runtime unverified | Unknown | Unknown, no setting reported | Unknown / unknown / unknown / unknown / unknown | [Sanitized observation](scheduled-run-2026-12-13.md) |
+| 65 | Unknown | Unknown | 06:21:23–06:22:39 | 76 s | Unknown | GPT-6, session description | Unknown | Unknown, no setting reported | Unknown / unknown / unknown / unknown / unknown | [Readiness review](submission.md) |
+| 66 | Unknown | Unknown | 06:30:28–06:30:34 | 6 s | Unknown | GPT-6, session description | Unknown | Unknown, no setting reported | Unknown / unknown / unknown / unknown / unknown | [Preservation plan](https://github.com/teshvvv/daily-brief-codex-skill/issues/33) |
+| 67 | Unknown | Unknown | 06:34:38–06:34:41 | 3 s | Unknown | GPT-6, session description | Unknown | Unknown, no setting reported | Unknown / unknown / unknown / unknown / unknown | [Time distinctions](scheduled-run-2026-12-13.md#timeline) |
+| 68 | Unknown | Unknown | 06:35:35–06:40:02 | 267 s through review | Unknown | GPT-6, session description | Unknown | Unknown, no setting reported | Unknown / unknown / unknown / unknown / unknown | [Implementation and review](https://github.com/teshvvv/daily-brief-codex-skill/pull/34) |

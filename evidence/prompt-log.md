@@ -139,3 +139,5 @@ A clean candidate ZIP passed 52 Node tests, release byte comparison, four offlin
 13 December 2026 · 06:36 UTC checkpoint · 0781844 · #33 · Automate, Document and Ship. Paraphrased request to append a privacy-safe scheduled run record with separate timestamps and retain DP-014 unchanged. Use the existing observation, Git history and Node integrity checks. No new connector reads. Documentation session reports GPT-6 family. Exact runtime model, effort and token counts for the scheduled run are unavailable.
 
 [DP-022](scheduled-run-2026-12-13.md) documents output observed in chat. Delivery status remains unknown. Compared DP-014 with commit 3105964 byte for byte. The candidate passed 53 tests, build parity, four offline browser widths and both local and live scheduling checks.
+
+[Codex review](https://github.com/teshvvv/daily-brief-codex-skill/pull/34#discussion_r4902814199) found missing exchange provenance. Added [individual measurement records](exchanges.md#exchange-provenance--13-december-2026) and a regression check. The exact chat boundaries remain unknown.
