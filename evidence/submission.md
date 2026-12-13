@@ -1,6 +1,6 @@
-# DayPilot 2.0.1 · Submission audit
+# DayPilot 2.0.2 · Submission audit
 
-12 December 2026 · [Challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) · [Issue 14](https://github.com/teshvvv/daily-brief-codex-skill/issues/14)
+13 December 2026 · [Challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) · [Issue 14](https://github.com/teshvvv/daily-brief-codex-skill/issues/14)
 
 **Public materials ready for human review.** The three required project links are accessible. The [nine-run comparison](astra.md) is complete. Its timing results are sensitive to execution order. The weights below come from the organizer. No judging score is predicted.
 
@@ -23,12 +23,14 @@ Before submitting, confirm individual authorship, that this was a new project st
 | Category | Weight | Evidence and limitation |
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 30 | The [eight-stage record](CODEX-EVIDENCE-PACK.md#eight-stages) connects the initial risk to acceptance tests, a review correction, release and unattended CI. Early decisions are retrospective. |
-| Codex capability use and fit | 25 | [Skill output and review](skill-run.md) show Codex interpreting a fictional thread and identifying a duplicate evidence ID. Node handles repeatable scoring. The browser demo uses three fixed questions. Live mailbox access and personal delivery were outside this audit. |
+| Codex capability use and fit | 25 | [Skill output and review](skill-run.md) show Codex interpreting a fictional thread and identifying a duplicate evidence ID. Node handles repeatable scoring. The browser demo uses three fixed questions. [DP-022](scheduled-run-2026-12-13.md) records observed scheduled output. Independent delivery remains unverified. |
 | Model and reasoning-effort discipline | 20 | [Nine reported trials](astra.md) matched 45/45 repeated labels. The [usage register](model-usage.md) distinguishes participant settings from unknown backend details. Order varied from the plan. No speed or cost advantage is established. |
-| Working result and engineering craft | 15 | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.1) candidate passed clean extraction, 52 tests and four Chromium widths. [Setup](../README.md) covers local serving. Physical device coverage remains unknown. |
+| Working result and engineering craft | 15 | [Release](https://github.com/teshvvv/daily-brief-codex-skill/releases/tag/v2.0.2) includes tests for the dated evidence and offline browser checks at four widths. [Setup](../README.md) covers local serving. Physical device coverage remains unknown. |
 | Problem worth solving and originality | 10 | [Design](../docs/design.md) addresses duplicate meetings and misleading free time. Switch from Regular day to Google Calendar offline to see known meetings preserved and suggested slots withdrawn. Time savings and market uniqueness have not been measured. |
 
 ## Verification record
+
+13 December 2026 · The participant approved the live demo and two-minute walkthrough after personal review. [DP-022](scheduled-run-2026-12-13.md) adds the subsequent operational observation without replacing the earlier checkpoint. This is separate from submitting the competition form.
 
 The 2.0.1 candidate passed 52 Node tests, build parity and the same four offline widths. See [DP-021](prompt-log.md#dp-021). The original 2.0.0 audit follows.
 
